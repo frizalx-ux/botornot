@@ -11,6 +11,8 @@ const GAME_SECONDS = +(process.env.GAME_SECONDS || 120);
 const QUEUE_MS = +(process.env.QUEUE_MS || 5000); // wait for human before AI backfill
 const AMD_API_KEY = process.env.AMD_API_KEY || '';
 const AMD_MODEL = process.env.AMD_MODEL || 'DeepSeek-V4-Flash';
+const GROQ_API_KEY = process.env.GROQ_API_KEY || '';
+const GROQ_MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-20b';
 const MAX_SESSIONS = 200;
 
 // ---------- safety filter ----------
@@ -49,14 +51,17 @@ function personaPrompt(p) {
 
 // ---------- AI reply (AMD, graceful fallback) ----------
 async function aiReply(persona, history) {
-  if (AMD_API_KEY) {
+  const providers = [];
+  if (GROQ_API_KEY) providers.push({ name:'groq', url:'https://api.groq.com/openai/v1/chat/completions', key:GROQ_API_KEY, model:GROQ_MODEL, timeout:8000 });
+  if (AMD_API_KEY) providers.push({ name:'amd', url:'https://api.tokenlab.amd.com/v1/chat/completions', key:AMD_API_KEY, model:AMD_MODEL, timeout:25000 });
+  for (const prov of providers) {
     try {
       const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 25000);
-      const res = await fetch('https://api.tokenlab.amd.com/v1/chat/completions', {
+      const timer = setTimeout(() => ctrl.abort(), prov.timeout);
+      const res = await fetch(prov.url, {
         method: 'POST', signal: ctrl.signal,
-        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${AMD_API_KEY}` },
-        body: JSON.stringify({ model: AMD_MODEL, max_tokens: 120, temperature: 0.9,
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${prov.key}` },
+        body: JSON.stringify({ model: prov.model, max_tokens: prov.name==='groq'?400:120, temperature: 0.9,
           messages: [{ role: 'system', content: personaPrompt(persona) }, ...history.slice(-12)] }),
       });
       clearTimeout(timer);
@@ -65,9 +70,9 @@ async function aiReply(persona, history) {
         const text = data?.choices?.[0]?.message?.content?.trim();
         if (text) return text.replace(/^["']|["']$/g, '').slice(0, 400);
       } else {
-        console.error('AMD http', res.status); // 503/429: persona stalls naturally via canned
+        console.error(prov.name+' http', res.status);
       }
-    } catch (e) { console.error('AMD error', e.name); }
+    } catch (e) { console.error(prov.name+' error', e.name); }
   }
   const pool = persona.canned;
   return pool[Math.floor(Math.random() * pool.length)];
@@ -184,16 +189,16 @@ function endSession(s, reason, except) {
 
 async function handleAiTurn(s, userText) {
   s.history.push({ role: 'user', content: userText });
-  const thinkMs = 700 + Math.random() * 1800;
+  const thinkMs = 400 + Math.random() * 900; const started = Date.now();
   setTimeout(() => { if (!s.over) s.a.send({ t: 'typing' }); }, thinkMs * 0.4);
   const reply = await aiReply(s.persona, s.history);
   if (s.over) return;
-  const typeMs = Math.min(4500, 500 + reply.length * (45 + Math.random() * 55));
+  const typeMs = Math.min(2000, 300 + reply.length * (20 + Math.random() * 25)); const elapsed = Date.now() - started; const waitMs = Math.max(0, thinkMs + typeMs - elapsed);
   setTimeout(() => {
     if (s.over) return;
     s.history.push({ role: 'assistant', content: reply });
     s.a.send({ t: 'msg', text: reply });
-  }, thinkMs + typeMs);
+  }, waitMs);
 }
 
 function handleMessage(c, msg) {
@@ -233,7 +238,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.png': 'image/png', '.js': 
 const server = http.createServer((req, res) => {
   const url = req.url.split('?')[0];
   if (url === '/health') { res.writeHead(200, { 'Content-Type': 'application/json' });
-    return res.end(JSON.stringify({ ok: true, sessions: sessions.size, queue: queue.length, ai: AMD_API_KEY ? 'amd' : 'canned' })); }
+    return res.end(JSON.stringify({ ok: true, sessions: sessions.size, queue: queue.length, ai: GROQ_API_KEY ? 'groq' : (AMD_API_KEY ? 'amd' : 'canned') })); }
   const file = url === '/' ? 'index.html' : url.slice(1);
   if (!/^[\w.-]+$/.test(file)) { res.writeHead(404); return res.end('not found'); }
   fs.readFile(path.join(__dirname, 'public', file), (err, data) => {
