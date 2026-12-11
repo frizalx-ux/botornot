@@ -10,7 +10,7 @@ assert.strictEqual(filterMessage('halo apa kabar').ok, true);
 assert.strictEqual(filterMessage('cek https://spam.com').reason, 'link');
 assert.strictEqual(filterMessage('wa aku 0812-3456-7890 ya').reason, 'phone');
 assert.strictEqual(filterMessage('dasar anjing').reason, 'profanity');
-assert.strictEqual(PERSONAS.length, 5);
+assert.strictEqual(PERSONAS.length, 17);
 console.log('unit filter/personas OK');
 
 const env = { ...process.env, PORT: '3999', QUEUE_MS: '600', GAME_SECONDS: '30', AMD_API_KEY: '' };
