@@ -6,7 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 
-const PORT = process.env.PORT || 3000;
+const PORT = parseInt(process.env.SERVER_PORT || process.env.PORT || '3000', 10);
 const GAME_SECONDS = +(process.env.GAME_SECONDS || 120);
 const QUEUE_MS = +(process.env.QUEUE_MS || 5000); // wait for human before AI backfill
 const AMD_API_KEY = process.env.AMD_API_KEY || '';
@@ -251,5 +251,5 @@ server.on('upgrade', (req, socket) => {
   const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
   new WSClient(socket, ip);
 });
-if (require.main === module) server.listen(PORT, () => console.log(`BotOrNot on :${PORT} ai=${AMD_API_KEY ? 'amd' : 'canned-fallback'}`));
+if (require.main === module) server.listen(PORT, '0.0.0.0', () => console.log(`BotOrNot on :${PORT} ai=${AMD_API_KEY ? 'amd' : 'canned-fallback'}`));
 module.exports = { filterMessage, PERSONAS, personaPrompt, aiReply, server };
