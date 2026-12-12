@@ -353,9 +353,15 @@ function handleMessage(c, msg) {
 }
 
 // ---------- HTTP ----------
-const MIME = { '.html': 'text/html; charset=utf-8', '.png': 'image/png', '.js': 'text/javascript', '.css': 'text/css' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.woff2': 'font/woff2', '.woff': 'font/woff', '.txt': 'text/plain' };
+// fx Company Map (private, auth-gated) shares this slot: map.* host, /map fallback.
+// Registry via MAP_REGISTRY_JSON env only — this repo is public, never commit it.
+const { handleMap } = require('./map');
 const server = http.createServer((req, res) => {
   const url = req.url.split('?')[0];
+  const host = (req.headers.host || '').split(':')[0].toLowerCase();
+  if (host.startsWith('map.')) return handleMap(req, res, '');
+  if (url === '/map' || url.startsWith('/map/')) return handleMap(req, res, '/map');
   if (url === '/health') { res.writeHead(200, { 'Content-Type': 'application/json' });
     return res.end(JSON.stringify({ ok: true, sessions: sessions.size, queue: queue.length, ai: GROQ_API_KEY ? 'groq' : (AMD_API_KEY ? 'amd' : 'canned') })); }
   const file = url === '/' ? 'index.html' : url.slice(1);
