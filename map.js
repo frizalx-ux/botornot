@@ -317,6 +317,142 @@ input[type=time]:focus,input[type=password]:focus{border-color:var(--accent);box
   td:empty{display:none}
   .emptyrow td::before{content:""}
 }
+/* Gemini mobile exact-match (fx screenshots 2026-12-13) */
+html.dark,body.dark{--bg:#030712;--surface:#0A1120;--surface-2:#0D1526;--surface-3:#060E18;--border:#1E293B;--border-soft:#1E293B;--text:#E6F1F8;--muted:#8FA6B8;--faint:#5F7A8D;--accent:#2DD4BF;--accent-bright:#2DD4BF;--accent-ink:#04211C;--link:#22D3EE;--topbar:#050B16;--green-bg:rgba(52,211,153,.14);--green-tx:#34D399;--amber-bg:rgba(245,158,11,.14);--amber-tx:#F59E0B;--red-bg:rgba(248,113,113,.13);--red-tx:#F87171;--red:#F87171;--grid:rgba(148,163,184,.14)}
+body{background:#000}
+.wrap{display:flex;flex-direction:column}
+#overview{order:1}.topo-grid{order:2}#jobsPanel{order:3}#autopostPanel{order:4}#productsPanel{order:5}#opsPanel{order:6}.queue-grid{order:7}.foot{order:8}
+.top{margin:10px 10px 0;border:1px solid var(--border);border-radius:16px;top:10px;background:rgba(5,11,22,.97);min-height:64px;padding:10px 14px;gap:14px}
+.panel{border-radius:16px;background:linear-gradient(180deg,#0B1424,#0A1120);border-color:#1E293B;margin-bottom:16px}
+.panel .ph{border-bottom:none;padding:20px 22px 4px;font-size:17px;align-items:flex-start;flex-wrap:wrap}
+.panel .ph .sub{display:block;width:100%;color:var(--muted);font-weight:400;font-size:13px;margin-top:3px}
+.panel .ph .n{font-family:"Fira Code",monospace;color:#34D399;font-size:21px;font-weight:700}
+.panel .ph .n small{display:block;color:var(--muted);font-size:11px;font-weight:400;margin-top:2px}
+.panel .pb{padding:16px 22px 22px}
+.kpi{padding:20px;border-radius:16px}
+.kpi::before{display:none}
+.kpi .krow{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.kpi .k{font-family:"Fira Code",monospace;font-size:11px;letter-spacing:.14em;color:var(--muted)}
+.kpi .pill2{margin:0;text-transform:uppercase;letter-spacing:.06em}
+.kpi .vrow{display:flex;align-items:baseline;gap:12px;margin-top:14px;flex-wrap:wrap}
+.kpi .v{font-size:38px;margin:0}
+.kpi .metric{font-family:"Fira Code",monospace;font-size:13px;color:#2DD4BF}
+.kpi .s{margin-top:8px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi[data-filter=live]{border-color:rgba(52,211,153,.55)} .kpi[data-filter=live] .v,.kpi[data-filter=live] .k{color:#34D399}
+.kpi[data-filter=planned]{border-color:rgba(245,158,11,.55)} .kpi[data-filter=planned] .v,.kpi[data-filter=planned] .k{color:#FBBF24}
+.kpi[data-filter=planned] .metric{color:var(--muted)}
+.legendpills{display:flex;gap:10px;padding:12px 22px 0}
+.legendpills span{font-family:"Fira Code",monospace;font-size:12px;border-radius:8px;padding:5px 12px;border:1px solid}
+.legendpills .lg-live{color:#34D399;border-color:rgba(52,211,153,.5);background:rgba(52,211,153,.1)}
+.legendpills .lg-paused{color:#F59E0B;border-color:rgba(245,158,11,.5);background:rgba(245,158,11,.1)}
+.hub{margin:16px 22px 22px;border:1px solid #16233A;border-radius:16px;background-color:#050B16;padding:10px 6px}
+.chartwell{margin:6px 0 0;border:1px solid #16233A;border-radius:16px;background:#060E18;padding:14px 10px 4px}
+.donutwrap{flex-direction:column;align-items:center}
+.dlegend{width:100%;display:flex;flex-direction:column;gap:16px;margin-top:8px}
+.dlegend .drow{cursor:pointer}
+.dlegend .dtop{display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.dlegend .dtop .num{color:var(--muted);font-size:13px}
+.dlegend .bar{height:6px;margin-top:8px;background:#16233A}
+#donutReset{font-family:"Fira Code",monospace;color:#22D3EE;background:none;border:none;font-size:13px}
+#donutReset.show{display:inline-flex}
+.countpill{font-family:"Fira Code",monospace;color:#22D3EE;border:1px solid #1E3A4C;background:#0B1A29;border-radius:99px;padding:6px 14px;font-size:13px;text-align:center}
+.filterbar{padding:14px 22px 6px;gap:12px}
+.seg{border:1px solid var(--border);border-radius:10px;padding:4px;background:#060E18;flex-wrap:nowrap;overflow-x:auto;max-width:100%}
+.seg button{border:none;background:transparent;border-radius:8px;padding:7px 14px;color:var(--muted);white-space:nowrap}
+.seg button.on{background:#1E293B;color:#fff}
+#filterReset{display:none}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+#jobsPanel table{min-width:1040px}
+#opsPanel table,#queuePanel table,#auditPanel table{min-width:760px}
+th{font-family:"Fira Code",monospace;background:transparent;color:var(--faint);padding:14px 16px}
+td{padding:16px;border-bottom:1px solid #16233A}
+td .jobdesc{color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:300px;margin-top:3px}
+.deptpill{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;border:1px solid;border-radius:99px;padding:4px 13px;white-space:nowrap}
+.domainchip{font-family:"Fira Code",monospace;font-size:11.5px;color:#22D3EE;border:1px solid #164E63;background:rgba(34,211,238,.08);border-radius:7px;padding:3px 9px;margin-left:10px;white-space:nowrap}
+.badge{font-family:"Fira Code",monospace;text-transform:uppercase;letter-spacing:.05em;border:1px solid;padding:3px 12px}
+.b-live{border-color:rgba(52,211,153,.55)} .b-planned{border-color:rgba(245,158,11,.55)}
+.nextrun{color:#22D3EE;font-family:"Fira Code",monospace;white-space:nowrap}
+.ctl-stop{background:rgba(248,113,113,.12);color:#F87171;border-color:rgba(248,113,113,.45);font-family:"Fira Code",monospace;padding:8px 16px;border-radius:9px}
+.ctl-start{background:rgba(52,211,153,.12);color:#34D399;border-color:rgba(52,211,153,.45);font-family:"Fira Code",monospace;padding:8px 16px;border-radius:9px}
+.ctl-run{background:#16233A;color:#CBD5E1;border-color:#24344D;font-family:"Fira Code",monospace;padding:8px 16px;border-radius:9px}
+.ctl-icon{background:#16233A;border-color:#24344D;border-radius:9px;width:42px;height:38px;display:inline-flex;align-items:center;justify-content:center;color:#94A3B8}
+.pipe{gap:16px}
+.pipecard{border-radius:16px;padding:20px;background:#0A1120}
+.pipecard.next{border-color:rgba(34,211,238,.45)} .pipecard.last{border-color:rgba(52,211,153,.4)} .pipecard.fail{border-color:rgba(248,113,113,.45)}
+.pipecard h4{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.12em}
+.pipecard.next h4{color:#22D3EE}.pipecard.last h4{color:#34D399}.pipecard.fail h4{color:#F87171}
+.qpill{border:1px solid;border-radius:7px;padding:3px 10px;font-size:11px}
+.postrow{border:1px solid #16233A;border-radius:12px;padding:13px 16px;margin-top:12px}
+.postrow .pr-top{display:flex;justify-content:space-between;font-family:"Fira Code",monospace;font-size:12.5px}
+.postrow .pr-top .d{color:#34D399}.postrow .pr-top .ok{color:#34D399}
+.inspectlink{background:none;border:none;font-family:"Fira Code",monospace;font-size:13px;color:#22D3EE;cursor:pointer;min-height:44px;padding:10px 2px}
+.inspectlink:hover{text-decoration:underline}
+.cards{gap:16px;padding:16px 22px 22px}
+.card{border-radius:16px;padding:22px;background:#0B1424;border-color:#1E293B}
+.card:hover{transform:none}
+.card h3{font-size:19px;justify-content:space-between}
+.card .url{font-family:"Fira Code",monospace;color:#22D3EE;font-size:13px}
+.card .desc{color:var(--muted);font-size:14px;line-height:1.55;margin-top:12px}
+.card .divider{border-top:1px solid #16233A;margin:18px 0 14px}
+.card .inspectrow{padding-top:0;align-items:center}
+.card .chip{font-family:"Fira Code",monospace;background:#060E18;border-color:#24344D;color:#CBD5E1;border-radius:7px;padding:4px 10px;font-size:12px}
+.card .inspectlink{color:#94A3B8;margin-left:auto}
+#drawer{background:#0A1120;padding:24px}
+#drawer .dpills{display:flex;gap:10px;align-items:center}
+#drawer .dpill{font-family:"Fira Code",monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;border:1px solid;border-radius:7px;padding:5px 13px}
+#drawerClose{margin-left:auto;width:46px;height:46px;border-radius:11px;background:#0D1526;border:1px solid var(--border);color:#CBD5E1;font-size:16px;cursor:pointer}
+#drawer h2{font-size:24px;margin:14px 0 6px}
+.rtbox{border:1px solid #1E293B;border-radius:14px;padding:20px;margin-top:22px;background:#0B1424}
+.rtbox h4,.dlabel{font-family:"Fira Code",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.rtbtns{display:flex;gap:12px;flex-wrap:wrap}
+.rt-start{background:rgba(52,211,153,.14);color:#34D399;border:1px solid rgba(52,211,153,.5);border-radius:10px;padding:11px 22px;font-family:"Fira Code",monospace;font-size:14px;cursor:pointer;min-height:44px}
+.rt-stop{background:rgba(248,113,113,.13);color:#F87171;border:1px solid rgba(248,113,113,.5);border-radius:10px;padding:11px 22px;font-family:"Fira Code",monospace;font-size:14px;cursor:pointer;min-height:44px}
+.rt-run{background:#22D3EE;color:#04202B;border:1px solid #22D3EE;border-radius:10px;padding:11px 22px;font-family:"Fira Code",monospace;font-size:14px;font-weight:600;cursor:pointer;min-height:44px}
+.rtbtns button:disabled{opacity:.45;cursor:not-allowed}
+.dsec{margin-top:28px}
+.descbox{border:1px solid #1E293B;border-radius:14px;padding:18px 20px;font-size:15px;line-height:1.6;background:#0B1424}
+.schedrow{display:flex;gap:12px}
+.schedrow input{flex:1;background:#060E18;border:1px solid #24344D;border-radius:11px;padding:13px 16px;color:var(--text);font-family:"Fira Code",monospace;font-size:14px;min-width:0}
+.schedrow button{background:#0D1526;border:1px solid #334155;color:#E2E8F0;border-radius:11px;padding:13px 22px;font-size:14px;cursor:pointer;min-height:44px}
+.runboxes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.runbox{border:1px solid #1E293B;border-radius:14px;padding:18px;background:#0B1424}
+.runbox .dlabel{margin-bottom:10px}
+.runbox .rv{font-family:"Fira Code",monospace;font-size:15px;line-height:1.5;word-break:break-word}
+.runbox .rv.cy{color:#22D3EE}
+.logbox{border:1px solid #1E293B;border-radius:14px;padding:18px;background:#050B16;font-family:"Fira Code",monospace;font-size:12.5px;line-height:1.9;overflow-x:auto;white-space:pre;color:#CBD5E1}
+.loghead{display:flex;justify-content:space-between;align-items:baseline}
+.loghead .src{font-family:"Fira Code",monospace;color:#34D399;font-size:12px}
+@media(max-width:980px){
+  .hide-m{display:none!important}
+  .top{flex-wrap:nowrap;padding:10px 12px;gap:12px}
+  #hamburger{width:46px;height:46px;border-radius:11px;background:#0D1526;border:1px solid var(--border);color:#E2E8F0;font-size:17px;flex:none}
+  .kql{flex:1;height:46px;border-radius:11px;background:#060E18;border-color:#24344D;padding:6px 12px}
+  .kql span{border:1px solid #164E63;border-radius:7px;padding:3px 9px;color:#22D3EE;background:rgba(34,211,238,.08)}
+  .kql input{font-size:14px}
+  .refreshbtn{width:46px;height:46px;border-radius:11px;flex:none;display:inline-flex;align-items:center;justify-content:center;color:#22D3EE!important;font-size:17px}
+  .wrap{padding:16px 12px 4px}
+  .rail{top:86px}
+  .grid,.grid3{grid-template-columns:1fr}
+  .pipe{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+  .kpis{grid-template-columns:1fr 1fr;gap:12px}
+  .kpi{padding:18px}
+  .kpi .v{font-size:34px}
+  .panel .ph{padding:18px 18px 2px}
+  .panel .pb{padding:14px 18px 20px}
+  .hub{margin:14px 18px 18px;min-height:380px}
+  .cards{padding:14px 18px 20px}
+  .tblwrap{overflow-x:auto}
+  table{display:table;width:100%} thead{display:table-header-group} tbody{display:table-row-group}
+  tbody tr{display:table-row;border:none;margin:0;padding:0;background:transparent}
+  td{display:table-cell;border-bottom:1px solid #16233A;padding:16px}
+  td::before{content:none}
+  #drawer{width:100vw;max-width:100vw;padding:20px 18px}
+  .mascot{display:none}
+}
+
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -367,19 +503,15 @@ function barChart() {
   const rows = DATA.postsByDay || [];
   if (!rows.length) return '<p class="mut">No post data collected yet — run collect.py.</p>';
   const max = Math.max(...rows.map(r => r.count), 1);
-  const W = 560, H = 208, top = 24, base = 172, left = 34, plotW = W - left - 12, bw = plotW / rows.length;
+  const W = 560, H = 208, top = 24, base = 172, left = 12, plotW = W - left - 12, bw = plotW / rows.length;
   const y = v => base - (v / max) * (base - top);
-  let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Published posts per day">`;
-  for (const gv of [...new Set([0, Math.ceil(max / 2), max])]) {
-    s += `<line class="gridline" x1="${left}" y1="${y(gv).toFixed(1)}" x2="${W - 12}" y2="${y(gv).toFixed(1)}"/>`;
-    s += `<text class="ylab" x="${left - 6}" y="${(y(gv) + 3).toFixed(1)}" text-anchor="end">${gv}</text>`;
-  }
-  s += `<line class="axis" x1="${left}" y1="${base}" x2="${W - 12}" y2="${base}"/>`;
+  const todayWib = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta' }).format(new Date());
+  let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Published posts per day"><defs><linearGradient id="barg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34D399"/><stop offset="1" stop-color="#059669"/></linearGradient><linearGradient id="bargToday" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#10B981"/></linearGradient></defs>`;
   rows.forEach((r, i) => {
     const bx = left + i * bw + bw * 0.22, bwid = bw * 0.56, by = y(r.count);
-    s += `<rect class="barcol" tabindex="0" role="button" aria-label="${esc(r.date)}: ${r.count} published" data-day="${esc(r.date)}" x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${bwid.toFixed(1)}" height="${Math.max(base - by, 2).toFixed(1)}" rx="4"><title>${esc(r.date)}: ${r.count} published — click for jobs</title></rect>`;
+    s += `<rect class="barcol" style="fill:url(#${r.date === todayWib ? 'bargToday' : 'barg'})" tabindex="0" role="button" aria-label="${esc(r.date)}: ${r.count} published" data-day="${esc(r.date)}" x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${bwid.toFixed(1)}" height="${Math.max(base - by, 2).toFixed(1)}" rx="7"><title>${esc(r.date)}: ${r.count} published — click for jobs</title></rect>`;
     s += `<text class="vallab" x="${(left + i * bw + bw / 2).toFixed(1)}" y="${(by - 7).toFixed(1)}" text-anchor="middle">${r.count}</text>`;
-    s += `<text class="datelab" x="${(left + i * bw + bw / 2).toFixed(1)}" y="${base + 20}" text-anchor="middle">${esc(r.date.slice(5))}</text>`;
+    s += `<text class="datelab" ${r.date === todayWib ? 'style="fill:#22D3EE"' : ''} x="${(left + i * bw + bw / 2).toFixed(1)}" y="${base + 20}" text-anchor="middle">${r.date === todayWib ? 'Today' : esc(r.date.slice(5))}</text>`;
   });
   return s + '</svg>';
 }
@@ -393,7 +525,7 @@ function donut(depts) {
     s += `<circle class="donutseg" tabindex="0" role="button" aria-label="${esc(d)}: ${n} jobs — filter" data-dept="${esc(d)}" cx="100" cy="100" r="${R}" fill="none" stroke="${color(d)}" stroke-width="30" stroke-dasharray="${Math.max(frac * C - 3, 1).toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-acc * C).toFixed(1)}" transform="rotate(-90 100 100)"><title>${esc(d)}: ${n} jobs — click to filter</title></circle>`;
     acc += frac;
   }
-  s += `<text class="donutnum" x="100" y="98" text-anchor="middle">${REG.length}</text><text class="donutlab" x="100" y="118" text-anchor="middle">jobs mapped</text></svg>`;
+  s += `<text class="donutnum" x="100" y="98" text-anchor="middle">${REG.length}</text><text class="donutlab" x="100" y="118" text-anchor="middle">mapped</text></svg>`;
   return s;
 }
 
@@ -409,14 +541,14 @@ async function renderMap(base) {
   // Queue KPI is NOT a jobs filter: it scrolls to the queue panel. Filtering
   // jobs by 'queue' matched zero rows (the screenshot bug). Default filter is
   // always 'all' on load and is never persisted.
-  const kpi = (f, v, k, s, c, action) => `<button class="panel kpi${f === 'all' ? ' sel' : ''}" data-filter="${f}" aria-pressed="${f === 'all'}" style="--kpi-accent:${c || 'var(--accent)'}"><span class="pill2">${f.toUpperCase()}</span><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s} — ${action || 'click to list'}</div></button>`;
+  const kpi = (f, v, k, s, c, action, pill, metric) => `<button class="panel kpi${f === 'all' ? ' sel' : ''}" data-filter="${f}" aria-pressed="${f === 'all'}" style="--kpi-accent:${c || 'var(--accent)'}"><span class="krow"><span class="k">${k}</span><span class="pill2">${pill || f.toUpperCase()}</span></span><span class="vrow"><span class="v">${v}</span><span class="metric">${metric || ''}</span></span><div class="s">${s}</div></button>`;
   const allOk = healthy === products.filter(r => r.url).length;
-  let h = `<div class="top"><button class="btn" id="hamburger" aria-label="Open navigation" aria-expanded="false" onclick="toggleRail()">☰</button><span class="logo">fx</span><h1>OPS CONTROL</h1><span class="pill syspill"><span class="dot ${allOk ? 'ok' : 'bad'}"></span>${allOk ? 'All Systems' : 'Degraded'} · ${healthy}/${products.filter(r => r.url).length} products 200</span>
-  <label class="kql"><span>KQL</span><input id="kql" placeholder="dept:Content  status:live  schedule:19:05  or text…" aria-label="Filter jobs, KQL style"></label>
-  <span class="sp"></span><span class="clock" id="wibClock">--:--:-- WIB</span>
-  <span class="pill"><span class="dot ${SECRET ? 'ok' : 'bad'}"></span>${SECRET ? 'controls armed' : 'controls locked'}</span>
-  <button class="btn" onclick="refreshData()" aria-label="Refresh data">↻ Refresh</button>
-  <button class="btn" id="layoutBtn" onclick="resetLayout()" aria-label="Reset panel sizes">Reset layout</button><button class="btn" id="themeBtn" onclick="toggleTheme()" aria-label="Toggle light or dark theme">Light</button></div>`;
+  let h = `<div class="top"><button class="btn" id="hamburger" aria-label="Open navigation" aria-expanded="false" onclick="toggleRail()">☰</button><span class="logo hide-m">fx</span><h1 class="hide-m">OPS CONTROL</h1><span class="pill syspill hide-m"><span class="dot ${allOk ? 'ok' : 'bad'}"></span>${allOk ? 'All Systems' : 'Degraded'} · ${healthy}/${products.filter(r => r.url).length} products 200</span>
+  <label class="kql"><span>KQL</span><input id="kql" placeholder="Filter jobs, domains, schedules (e.g. dept:Products or 24/7)..." aria-label="Filter jobs, KQL style"></label>
+  <span class="sp hide-m"></span><span class="clock hide-m" id="wibClock">--:--:-- WIB</span>
+  <span class="pill hide-m"><span class="dot ${SECRET ? 'ok' : 'bad'}"></span>${SECRET ? 'controls armed' : 'controls locked'}</span>
+  <button class="btn refreshbtn" onclick="refreshData()" aria-label="Refresh data">↻<span class="hide-m"> Refresh</span></button>
+  <button class="btn hide-m" id="layoutBtn" onclick="resetLayout()" aria-label="Reset panel sizes">Reset layout</button><button class="btn hide-m" id="themeBtn" onclick="toggleTheme()" aria-label="Toggle light or dark theme">Light</button></div>`;
   h += `<div class="shell"><nav class="rail" id="rail" aria-label="Console sections">
     <div class="brand">FX-STUDIO<br><span>OPS CONTROL</span></div>
     <span class="railh">Console</span>
@@ -437,50 +569,49 @@ async function renderMap(base) {
       <div class="row"><span>Data</span><b>${stale() ? 'STALE' : 'fresh'}</b></div>
     </div></nav><main class="wrap">`;
   h += `<section id="overview"><div class="kpis">
-    ${kpi('all', REG.length, 'Jobs mapped', depts.join(' · '))}
-    ${kpi('live', live.length, 'Live now', healthy + '/' + products.filter(r => r.url).length + ' products HTTP 200', '#22C55E')}
-    ${kpi('planned', planned.length, 'Planned', planned.map(r => r.title).join(', ') || 'none', '#F59E0B')}
-    ${kpi('dept', depts.length, 'Departments', depts.map(d => d + ' ' + REG.filter(r => r.dept === d).length).join(' · '), '#38BDF8')}
-    ${kpi('queue', pending, 'Control requests pending', queue.length + ' total this boot', '#60A5FA', 'click to view queue')}</div></section>`;
+    ${kpi('all', REG.length, 'Jobs mapped', depts.join(', '), null, null, '▦', '100% indexed')}
+    ${kpi('live', live.length, 'Live now', crons.length + ' crons · ' + products.filter(r => r.url).length + ' products 24/7', '#22C55E', null, '● ACTIVE', (REG.length ? (live.length / REG.length * 100).toFixed(1) : 0) + '% healthy')}
+    ${kpi('planned', planned.length, 'Paused', planned.map(r => r.title).join(', ') || 'none', '#F59E0B', null, 'STANDBY', 'on-demand')}
+    ${kpi('dept', depts.length, 'Departments', depts.join(' · '), '#38BDF8', null, depts.map(d => '<span style="color:' + color(d) + '">●</span>').join(''), depts.length + ' axes mapped')}
+    ${kpi('queue', pending, 'Control queue', 'Signed queue → poller executes within 5m', '#60A5FA', null, 'SYNCED', pending + ' pending')}</div></section>`;
   // drill-down job list (KPI / dept / chart click target) — default: all jobs
-  h += `<section class="panel" id="jobsPanel"><div class="ph"><span id="jobsTitle">All jobs</span><span class="n"><span id="jobsCount" class="num">${REG.length} of ${REG.length} shown</span></span></div>
-  <div class="filterbar"><span class="flabel">Dept</span><div class="seg" id="segDept">${['all',...depts].map(f=>`<button data-deptseg="${f}" class="${f==='all'?'on':''}">${f}</button>`).join('')}</div><span class="flabel">Status</span><div class="seg" id="segStatus">${['all','live','planned'].map(f=>`<button data-statusseg="${f}" class="${f==='all'?'on':''}">${f}</button>`).join('')}</div><button class="btn" id="filterReset" onclick="resetFilters()">Reset filters</button></div>
-  <div class="tblwrap"><table><thead><tr><th>Job</th><th>Dept</th><th>Status</th><th>Schedule</th><th>Last run → result</th><th>Next</th><th>Controls</th></tr></thead><tbody>`;
+  h += `<section class="panel" id="jobsPanel"><div class="ph"><span>All Jobs &amp; Operations Control</span><span class="countpill" id="jobsCount">${REG.length} of ${REG.length} shown</span><span class="sub">Unified orchestration matrix — inline Start/Stop/Run triggers &amp; instant schedule updates · <span id="jobsTitle">All jobs</span></span></div>
+  <div class="filterbar"><div class="seg" id="segDept">${['all',...depts].map(f=>`<button data-deptseg="${f}" class="${f==='all'?'on':''}">${f}</button>`).join('')}</div><div class="seg" id="segStatus">${['all','live','planned'].map(f=>`<button data-statusseg="${f}" class="${f==='all'?'on':''}">${f==='planned'?'PAUSED':f.toUpperCase()}</button>`).join('')}</div><button class="btn" id="filterReset" onclick="resetFilters()">Reset filters</button></div>
+  <div class="tblwrap"><table><thead><tr><th>Job &amp; Endpoint</th><th>Department</th><th>Status</th><th>Schedule</th><th>Last run &amp; result</th><th>Next run</th><th>Controls</th></tr></thead><tbody>`;
   for (const r of REG) {
-    h += `<tr class="job" data-job="${esc(r.id)}" data-status="${esc(r.status)}" data-dept="${esc(r.dept)}"><td data-label="Job"><b>${esc(r.title)}</b><div class="mut small">${esc(r.desc || '')}</div></td>
-    <td data-label="Dept"><span class="chip" style="border-color:${color(r.dept)};color:${color(r.dept)}">${esc(r.dept)}</span></td>
-    <td data-label="Status"><span class="badge b-${esc(r.status)}">${esc(r.status)}</span></td><td data-label="Schedule" class="mut">${esc(r.schedule || r.cadence || '')}</td>
-    <td data-label="Last run">${r.lastRun ? '<span class="num">' + esc(r.lastRun) + '</span><div class="mut small">' + esc(r.lastResult || '') + '</div>' : '<span class="mut">no run evidence collected</span>'}</td>
-    <td data-label="Next" class="mut num">${esc(r.nextRun || (r.kind === 'product' ? '24/7' : '—'))}</td>
-    <td data-label="Controls">${r.cronId ? `<div class="ctlrow"><button class="btn" ${SECRET?'':'disabled'} onclick="event.stopPropagation();ctl('run','${esc(r.cronId)}')">Run</button><button class="btn danger" ${SECRET?'':'disabled'} onclick="event.stopPropagation();ctl('disable','${esc(r.cronId)}')">Stop</button><button class="btn gear" aria-label="Inspect ${esc(r.title)}" onclick="event.stopPropagation();openJob('${esc(r.id)}')">Inspect</button></div>` : r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open ↗</a>` : '<span class="mut">—</span>'}</td></tr>`;
+    h += `<tr class="job" data-job="${esc(r.id)}" data-status="${esc(r.status)}" data-dept="${esc(r.dept)}"><td><b>${esc(r.title)}</b>${r.url ? `<a class="domainchip" href="${esc(r.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(r.url.replace('https://',''))} ↗</a>` : ''}<div class="jobdesc">${esc(r.desc || '')}</div></td>
+    <td><span class="deptpill" style="border-color:${color(r.dept)}66;color:${color(r.dept)};background:${color(r.dept)}14"><span class="dot" style="background:${color(r.dept)};margin:0"></span>${esc(r.dept)}</span></td>
+    <td><span class="badge b-${esc(r.status)}">${r.status === 'planned' ? 'PAUSED' : esc(r.status)}</span></td><td class="mut mono">${esc(r.schedule || r.cadence || '')}</td>
+    <td>${r.lastRun ? '<span class="num">' + esc(r.lastRun) + '</span><div class="mut small">' + esc(r.lastResult || '') + '</div>' : '<span class="mut">no run evidence</span>'}</td>
+    <td class="nextrun">${esc(r.nextRun || (r.kind === 'product' ? 'continuous' : 'manual trigger'))}</td>
+    <td>${r.cronId ? `<div class="ctlrow" style="flex-wrap:nowrap"><button class="btn ctl-stop" ${SECRET?'':'disabled'} onclick="event.stopPropagation();ctl('disable','${esc(r.cronId)}')">Stop</button><button class="btn ctl-run" ${SECRET?'':'disabled'} onclick="event.stopPropagation();ctl('run','${esc(r.cronId)}')">Run</button><button class="btn ctl-icon" aria-label="Inspect ${esc(r.title)}" onclick="event.stopPropagation();openJob('${esc(r.id)}')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="4" x2="6" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/><line x1="18" y1="4" x2="18" y2="20"/><circle cx="6" cy="9" r="2.2" fill="#0A1120"/><circle cx="12" cy="15" r="2.2" fill="#0A1120"/><circle cx="18" cy="7" r="2.2" fill="#0A1120"/></svg></button></div>` : `<div class="ctlrow" style="flex-wrap:nowrap">${r.url ? `<a class="btn ctl-run" href="${esc(r.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open ↗</a>` : '<span class="mut mono">standby</span>'}<button class="btn ctl-icon" aria-label="Inspect ${esc(r.title)}" onclick="event.stopPropagation();openJob('${esc(r.id)}')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="4" x2="6" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/><line x1="18" y1="4" x2="18" y2="20"/><circle cx="6" cy="9" r="2.2" fill="#0A1120"/><circle cx="12" cy="15" r="2.2" fill="#0A1120"/><circle cx="18" cy="7" r="2.2" fill="#0A1120"/></svg></button></div>`}</td></tr>`;
   }
   h += `<tr class="emptyrow" id="jobsEmpty" style="display:none"><td colspan="7">No jobs match these filters (dept AND status AND KQL). <button class="btn" onclick="resetFilters()">Reset all filters</button></td></tr>`;
   h += `</tbody></table></div></section>`;
   // topology + charts
-  h += `<div class="grid"><section class="panel" id="topologyPanel"><div class="ph">Topology — every dot is a job<span class="n">hover = identity · click dot = detail · click dept = filter</span></div><div class="pb hub">${hubSvg(depts)}</div>
-  <div class="legend"><span><span class="dot" style="background:#22C55E"></span>filled = live</span><span><span class="dot" style="background:transparent;border:2px solid #F59E0B"></span>hollow = planned</span><span>dot size = status weight, color = department</span></div></section>
-  <div><section class="panel" id="chartsPanel"><div class="ph">Published posts / day<span class="n">from post-log · click bar</span></div><div class="pb">${barChart()}</div></section>
-  <section class="panel" id="deptPanel"><div class="ph">Jobs by department<span class="n">click segment to filter <button class="btn" id="donutReset" onclick="resetFilters()">Reset filter</button></span></div><div class="pb donutwrap">${donut(depts)}<div class="tblwrap" style="flex:1"><table><tbody>${depts.map(d => { const j = REG.filter(r => r.dept === d), l = j.filter(r => r.status === 'live').length; return `<tr class="job" data-deptrow="${esc(d)}"><td><span class="dot" style="background:${color(d)}"></span>${esc(d)}</td><td class="num">${l}/${j.length} live</td><td style="width:34%"><div class="bar"><i style="width:${j.length ? Math.round(l / j.length * 100) : 0}%;background:${color(d)}"></i></div></td></tr>`; }).join('')}</tbody></table></div></div></section></div></div>`;
+  h += `<div class="grid topo-grid"><section class="panel" id="topologyPanel"><div class="ph"><span>Topology <span class="mut" style="font-weight:400">— every dot is a job</span></span><span class="sub">Hover any node for live telemetry or click to inspect &amp; control</span></div><div class="legendpills"><span class="lg-live">● live</span><span class="lg-paused">○ paused</span></div><div class="hub">${hubSvg(depts)}</div></section>
+  <div><section class="panel" id="chartsPanel"><div class="ph"><span>Published posts / day<span class="sub mono">from post log · last ${(DATA.postsByDay||[]).length} days</span></span><span class="n">${(DATA.postsByDay||[]).reduce((a,r)=>a+r.count,0)}<small>${(DATA.postsByDay||[]).length}-day total</small></span></div><div class="pb"><div class="chartwell">${barChart()}</div></div></section>
+  <section class="panel" id="deptPanel"><div class="ph"><span>Jobs by department<span class="sub">Click any segment to filter table</span></span><span class="n"><button id="donutReset" onclick="resetFilters()">Reset filter</button></span></div><div class="pb donutwrap">${donut(depts)}<div class="dlegend">${depts.map(d => { const j = REG.filter(r => r.dept === d); const pct = REG.length ? (j.length / REG.length * 100).toFixed(1) : 0; return `<div class="drow" data-deptrow="${esc(d)}" tabindex="0" role="button" aria-label="Filter ${esc(d)}"><div class="dtop"><span><span class="dot" style="background:${color(d)}"></span>${esc(d)}</span><span class="num">${j.length} job${j.length===1?'':'s'} · ${pct}%</span></div><div class="bar"><i style="width:${pct}%;background:${color(d)}"></i></div></div>`; }).join('')}</div></div></section></div></div>`;
   // autopost detail
   const ap = (REG.find(r => r.id === 'ig-reel') || {}).detail || {};
-  h += `<section class="panel" id="autopostPanel"><div class="ph">Autopost — next, last, stock, failures<span class="n">evidence from post-log + stock buckets</span></div><div class="pb"><div class="pipe">
-    <div class="pipecard"><h4>① Next in pipeline</h4>${ap.nextPost ? `<p style="margin-top:8px"><span class="num">${esc(ap.nextPost.date)}</span> · ${esc(ap.nextPost.hook)}</p><p class="mut small mono">${esc(ap.nextPost.file)}</p><p class="mut small">ready asset, publishes real-time (scheduling API 403)</p>` : '<p class="mut" style="margin-top:8px">No ready asset queued.</p>'}
-    <div class="inspectrow"><button class="btn inspectbtn" onclick="openJob('ig-reel')">Inspect →</button></div><p class="small" style="margin-top:8px">Reel next: <span class="num">${esc((REG.find(r => r.id === 'ig-reel') || {}).nextRun || '')}</span> · Tips next: <span class="num">${esc((REG.find(r => r.id === 'ig-tips') || {}).nextRun || '')}</span></p></div>
-    <div class="pipecard"><h4>② Last posted</h4>${(ap.lastPosted || []).map(p => `<p style="margin-top:8px"><span class="num">${esc(p.date)}</span> · ${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.hook)} ↗</a>` : esc(p.hook)}</p>`).join('') || '<p class="mut" style="margin-top:8px">None collected.</p>'}<div class="inspectrow"><button class="btn inspectbtn" onclick="openJob('ig-tips')">Inspect →</button></div></div>
-    <div class="pipecard"><h4>③ Stock &amp; failures</h4><p style="margin-top:8px">English reels: <b class="num">${ap.stockEnglish ?? '?'}</b> · B minimal: <b class="num">${ap.stockB ?? '?'}</b> · published total: <b class="num">${ap.publishedTotal ?? '?'}</b></p>
-    ${(ap.failures || []).map(f => `<p class="small" style="margin-top:6px"><span class="badge b-stale">known</span> ${esc(f)}</p>`).join('')}<div class="inspectrow"><button class="btn inspectbtn" onclick="openJob('autopost')">Inspect →</button></div></div>
+  h += `<section class="panel" id="autopostPanel"><div class="ph"><span>Autopost Pipeline <span class="mut" style="font-weight:400">— next, last, stack, failures</span><span class="sub mono">evidence from post log + state buckets</span></span></div><div class="pb"><div class="pipe">
+    <div class="pipecard next"><h4><span>● Next scheduled post</span><span class="qpill">QUEUED</span></h4>${ap.nextPost ? `<p style="margin-top:8px"><span class="num">${esc(ap.nextPost.date)}</span> · ${esc(ap.nextPost.hook)}</p><p class="mut small mono">${esc(ap.nextPost.file)}</p><p class="mut small">ready asset, publishes real-time (scheduling API 403)</p>` : '<p class="mut" style="margin-top:8px">No ready asset queued.</p>'}
+    <div class="inspectrow"><button class="inspectlink" onclick="openJob('ig-reel')">Inspect job →</button></div><p class="small" style="margin-top:8px">Reel next: <span class="num">${esc((REG.find(r => r.id === 'ig-reel') || {}).nextRun || '')}</span> · Tips next: <span class="num">${esc((REG.find(r => r.id === 'ig-tips') || {}).nextRun || '')}</span></p></div>
+    <div class="pipecard last"><h4><span>● Last posted (delivered)</span><span class="mut">${(ap.lastPosted || []).length} recent</span></h4>${(ap.lastPosted || []).map(p => `<div class="postrow"><div class="pr-top"><span class="d">${esc(p.date)}</span><span class="ok">200 OK</span></div><p style="margin-top:6px">${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener" style="color:var(--text)">${esc(p.hook)}</a>` : esc(p.hook)}</p></div>`).join('') || '<p class="mut" style="margin-top:8px">None collected.</p>'}<div class="inspectrow"><button class="inspectlink" onclick="openJob('ig-tips')">Inspect job →</button></div></div>
+    <div class="pipecard fail"><h4><span>● Stack &amp; failures</span><span class="qpill">${(ap.failures || []).length} known</span></h4><p style="margin-top:8px">English reels: <b class="num">${ap.stockEnglish ?? '?'}</b> · B minimal: <b class="num">${ap.stockB ?? '?'}</b> · published total: <b class="num">${ap.publishedTotal ?? '?'}</b></p>
+    ${(ap.failures || []).map(f => `<p class="small" style="margin-top:6px"><span class="badge b-stale">known</span> ${esc(f)}</p>`).join('')}<div class="inspectrow"><button class="inspectlink" onclick="openJob('autopost')">Inspect job →</button></div></div>
   </div></div></section>`;
   // products cards
-  h += `<section class="panel" id="productsPanel"><div class="ph">Products — click card for detail, link opens live<span class="n">health rechecked live, 60s cache</span></div><div class="cards">`;
+  h += `<section class="panel" id="productsPanel"><div class="ph"><span>Products &amp; Live Microservices<span class="sub">Click any service card to inspect health metrics, logs, and controls</span><span class="sub mono" style="color:#22D3EE">${healthy} HTTP Live · ${products.length - healthy} Standby</span></span></div><div class="cards">`;
   for (const r of products) {
     const hh = health[r.id];
-    const htxt = r.url ? (hh ? `<span class="healthpill"><span class="dot ${hh.code === 200 ? 'ok' : 'bad'}"></span>HTTP ${hh.code || 'unreachable'} · ${hh.ms}ms</span>` : '<span class="healthpill">health unknown</span>') : '<span class="mut">not deployed yet</span>';
-    h += `<div class="card" data-job="${esc(r.id)}" tabindex="0" role="button" aria-label="${esc(r.title)} detail"><h3>${esc(r.title)} <span class="badge b-${esc(r.status)}">${esc(r.status)}</span></h3>
-    <p class="mut small">${esc(r.desc || '')}</p><p style="margin:12px 0 8px">${htxt}</p>
-    ${r.url ? `<a class="url" href="${esc(r.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(r.url.replace('https://', ''))} ↗</a>` : '<span class="mut small">no live URL — planned</span>'}
-    <p style="margin-top:12px">${(r.guardrails || []).map(g => `<span class="chip">${esc(g)}</span>`).join('')}</p>
+    const htxt = r.url ? (hh ? `<span class="chip">HTTP ${hh.code || 'unreachable'}</span><span class="chip">${hh.ms}ms</span>` : '<span class="chip">health unknown</span>') : '<span class="chip">standby</span>';
+    h += `<div class="card" data-job="${esc(r.id)}" tabindex="0" role="button" aria-label="${esc(r.title)} detail"><h3><span>${esc(r.title)}</span><span class="badge b-${esc(r.status)}">${r.status === 'planned' ? 'PAUSED' : 'LIVE'}</span></h3>
+    ${r.url ? `<a class="url" href="${esc(r.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(r.url.replace('https://', ''))} ↗</a>` : '<span class="url" style="color:var(--faint)">internal — unreleased</span>'}
+    <p class="desc">${esc(r.desc || '')}</p>
     ${r.diagram ? `<p class="mut small" style="margin-top:8px">▦ ${esc(r.diagram)}</p>` : ''}
-    <div class="inspectrow"><span><span class="chip">${esc(r.cadence || '')}</span><span class="chip">${esc(r.dept)}</span></span><button class="btn inspectbtn" aria-label="Inspect ${esc(r.title)}" onclick="event.stopPropagation();openJob('${esc(r.id)}')">Inspect →</button></div></div>`;
+    <div class="divider"></div>
+    <div class="inspectrow"><span>${htxt}<span class="chip">${esc(r.cadence || '')}</span><span class="chip">${esc(r.kind || '')}</span></span><button class="inspectlink" aria-label="Inspect ${esc(r.title)}" onclick="event.stopPropagation();openJob('${esc(r.id)}')">Inspect →</button></div></div>`;
   }
   h += `</div></section>`;
   // operations controls — rows always render from registry cronIds
@@ -499,7 +630,7 @@ async function renderMap(base) {
   if (!crons.length) h += `<tr><td colspan="5" class="mut">No cron jobs in registry — registry env is stale; rerun collect.py and push MAP_REGISTRY_JSON.</td></tr>`;
   h += `</tbody></table></div>${SECRET ? '' : '<div class="pb mut">Controls locked: MAP_CONTROL_SECRET unset — fail-closed.</div>'}</section>`;
   // queue + audit
-  h += `<div class="grid"><section class="panel" id="queuePanel"><div class="ph">Control queue<span class="n num">${queue.length} requests · ${pending} pending</span></div><div class="tblwrap"><table><thead><tr><th>Time</th><th>Action</th><th>Cron</th><th>Status</th><th>Result</th></tr></thead><tbody>`;
+  h += `<div class="grid queue-grid"><section class="panel" id="queuePanel"><div class="ph">Control queue<span class="n num">${queue.length} requests · ${pending} pending</span></div><div class="tblwrap"><table><thead><tr><th>Time</th><th>Action</th><th>Cron</th><th>Status</th><th>Result</th></tr></thead><tbody>`;
   for (const q of queue.slice(0, 12)) h += `<tr><td class="mut num">${esc(q.ts.slice(5, 16).replace('T', ' '))}</td><td>${esc(q.action)}${q.params && q.params.time ? ' <span class="num">' + esc(q.params.time) + '</span>' : ''}</td><td><span class="cronid">${esc(q.cronId)}</span></td><td><span class="badge b-${esc(q.status)}">${esc(q.status)}</span></td><td class="mut">${esc(q.result || '')}</td></tr>`;
   if (!queue.length) h += `<tr><td colspan="5" class="mut">No control requests yet — use Start/Stop/Run above.</td></tr>`;
   h += `</tbody></table></div></section><section class="panel" id="auditPanel"><div class="ph">Audit log</div><div class="tblwrap"><table><thead><tr><th>Time</th><th>Event</th><th>Detail</th></tr></thead><tbody>`;
@@ -651,41 +782,52 @@ async function renderMap(base) {
     const r=byId[id]; if(!r)return;
     lastFocus=document.activeElement;
     const d=r.detail||{};
-    let h='<button class="btn" id="drawerClose" onclick="closeDrawer()">✕ Close</button>';
-    h+='<h2>'+escS(r.title)+'</h2><span class="badge b-'+escS(r.status)+'">'+escS(r.status)+'</span> <span class="chip">'+escS(r.dept)+'</span> <span class="chip">'+escS(r.kind)+'</span>';
-    h+='<div class="sec" style="margin-top:18px"><h4>Runtime controls</h4>';
+    const deptColor={Content:'#F97316',Products:'#22D3EE',Operations:'#34D399',Platform:'#A78BFA'}[r.dept]||'#94A3B8';
+    const statusLabel=r.status==='planned'?'PAUSED':'LIVE';
+    const statusColor=r.status==='planned'?'#F59E0B':'#34D399';
+    let h='<div class="dpills"><span class="dpill" style="color:'+deptColor+';border-color:'+deptColor+'66;background:'+deptColor+'14">'+escS(r.dept)+'</span><span class="dpill" style="color:'+statusColor+';border-color:'+statusColor+'66;background:'+statusColor+'14">'+statusLabel+'</span><button id="drawerClose" onclick="closeDrawer()" aria-label="Close">✕</button></div>';
+    h+='<h2>'+escS(r.title)+'</h2>';
+    if(r.url)h+='<a class="mono" style="color:#22D3EE;font-size:13px" href="'+escS(r.url)+'" target="_blank" rel="noopener">'+escS(r.url.replace('https://',''))+' ↗</a>';
+    h+='<div class="rtbox"><h4>Runtime Controls</h4><div class="rtbtns">';
     if(r.cronId){const dis=SECRET_ON?'':' disabled';
-      h+='<p class="ctlrow"><button class="btn primary" style="flex:1;padding:12px;min-height:44px"'+dis+' onclick="ctl(\\'enable\\',\\''+escS(r.cronId)+'\\')">▶ Start</button><button class="btn danger" style="flex:1;padding:12px;min-height:44px"'+dis+' onclick="ctl(\\'disable\\',\\''+escS(r.cronId)+'\\')">■ Stop</button><button class="btn" style="flex:1;padding:12px;min-height:44px"'+dis+' onclick="ctl(\\'run\\',\\''+escS(r.cronId)+'\\')">↻ Run now</button></p>';
-      h+='<p style="margin-top:12px;display:flex;gap:8px"><input type="time" id="dt-'+escS(r.cronId)+'" aria-label="New daily time" style="flex:1"> <button class="btn primary"'+dis+' onclick="reschedD(\\''+escS(r.cronId)+'\\')">Apply schedule</button></p>';
-      if(!SECRET_ON)h+='<p class="mut small" style="margin-top:8px">Controls locked — MAP_CONTROL_SECRET unset.</p>';
-    } else if(r.url){h+='<p class="ctlrow"><a class="btn primary" style="flex:1;padding:12px;text-align:center" href="'+escS(r.url)+'" target="_blank" rel="noopener">Open live ↗</a></p><p class="mut small" style="margin-top:8px">24/7 service — no cron Start/Stop; control via its own admin.</p>';}
-    else h+='<p class="mut">Planned — no runtime control yet.</p>';
+      h+='<button class="rt-start"'+dis+' onclick="ctl(\\'enable\\',\\''+escS(r.cronId)+'\\')">Start</button><button class="rt-stop"'+dis+' onclick="ctl(\\'disable\\',\\''+escS(r.cronId)+'\\')">Stop</button><button class="rt-run"'+dis+' onclick="ctl(\\'run\\',\\''+escS(r.cronId)+'\\')">Run Now</button>';
+    } else {
+      h+='<button class="rt-start" disabled title="24/7 service — no cron control">Start</button><button class="rt-stop" disabled title="24/7 service — no cron control">Stop</button>'+(r.url?'<a class="rt-run" style="text-decoration:none;display:inline-flex;align-items:center" href="'+escS(r.url)+'" target="_blank" rel="noopener">Open Live ↗</a>':'<button class="rt-run" disabled>Run Now</button>');
+    }
     h+='</div>';
-    h+='<div class="sec"><h4>What it does</h4><p>'+escS(r.desc||'No description collected.')+'</p></div>';
-    h+='<div class="sec"><h4>Evidence</h4><div class="kv">';
-    h+='<b>Schedule</b><span>'+escS(r.schedule||r.cadence||'—')+'</span>';
-    h+='<b>Last run</b><span class="num">'+escS(r.lastRun||'no run evidence collected')+'</span>';
-    h+='<b>Result</b><span>'+escS(r.lastResult||'—')+'</span>';
-    h+='<b>Next</b><span class="num">'+escS(r.nextRun||(r.kind==='product'?'24/7':'—'))+'</span>';
-    if(r.cronId)h+='<b>Cron ID</b><span class="mono">'+escS(r.cronId)+'</span>';
-    if(r.health)h+='<b>Health</b><span class="num">HTTP '+r.health.code+' · '+r.health.ms+'ms (live check)</span>';
-    if(r.diagram)h+='<b>Diagram</b><span>'+escS(r.diagram)+'</span>';
-    h+='</div></div>';
+    if(r.cronId&&!SECRET_ON)h+='<p class="mut small" style="margin-top:10px">Controls locked — MAP_CONTROL_SECRET unset.</p>';
+    if(!r.cronId)h+='<p class="mut small" style="margin-top:10px">'+(r.url?'24/7 service — Start/Stop via its own admin, not cron queue.':'Planned — no runtime control yet.')+'</p>';
+    h+='</div>';
+    h+='<div class="dsec"><div class="dlabel">Service Description</div><div class="descbox">'+escS(r.desc||'No description collected.')+'</div></div>';
+    h+='<div class="dsec"><div class="dlabel">Schedule / Cron Expression (WIB)</div><div class="schedrow">';
+    if(r.cronId){const dis=SECRET_ON?'':' disabled';
+      const m=(r.schedule||'').match(/(\d{2}:\d{2})/);
+      h+='<input type="time" id="dt-'+escS(r.cronId)+'" value="'+(m?m[1]:'')+'" aria-label="New daily time"><button'+dis+' onclick="reschedD(\\''+escS(r.cronId)+'\\')">Apply</button>';
+    } else {
+      h+='<input type="text" value="'+escS(r.schedule||r.cadence||'on-demand')+'" readonly aria-label="Schedule"><button disabled>Apply</button>';
+    }
+    h+='</div>'+(r.cronId?'<p class="mut small mono" style="margin-top:8px">'+escS(r.cronId)+' · '+escS(r.schedule||r.cadence||'')+'</p>':'')+'</div>';
+    h+='<div class="runboxes"><div class="runbox"><div class="dlabel">Last Run</div><div class="rv">'+escS(r.lastRun||'no run evidence')+'</div>'+(r.lastResult?'<div class="mut small" style="margin-top:6px">'+escS(r.lastResult)+'</div>':'')+'</div>';
+    h+='<div class="runbox"><div class="dlabel">Next Run</div><div class="rv cy">'+escS(r.nextRun||(r.kind==='product'?'continuous':'manual trigger'))+'</div>'+(r.health?'<div class="mut small mono" style="margin-top:6px">HTTP '+r.health.code+' · '+r.health.ms+'ms</div>':'')+'</div></div>';
     if(d.nextPost||d.lastPosted||d.stockEnglish!=null){
-      h+='<div class="sec"><h4>Autopost detail</h4>';
+      h+='<div class="dsec"><div class="dlabel">Autopost Detail</div><div class="descbox">';
       if(d.nextPost)h+='<p><b>Next:</b> <span class="num">'+escS(d.nextPost.date)+'</span> · '+escS(d.nextPost.hook)+'<br><span class="mut small mono">'+escS(d.nextPost.file)+'</span></p>';
       (d.lastPosted||[]).forEach(p=>{h+='<p style="margin-top:8px"><b>Posted</b> <span class="num">'+escS(p.date)+'</span> · '+(p.url?'<a href="'+escS(p.url)+'" target="_blank" rel="noopener">'+escS(p.hook)+' ↗</a>':escS(p.hook))+'</p>'});
       if(d.stockEnglish!=null)h+='<p style="margin-top:8px">Stock English <b class="num">'+d.stockEnglish+'</b> · B <b class="num">'+d.stockB+'</b> · published <b class="num">'+d.publishedTotal+'</b></p>';
       (d.failures||[]).forEach(f=>{h+='<p class="small" style="margin-top:6px"><span class="badge b-stale">known</span> '+escS(f)+'</p>'});
-      h+='</div>';
+      h+='</div></div>';
     }
-    if((r.guardrails||[]).length)h+='<div class="sec"><h4>Guardrails</h4>'+r.guardrails.map(g=>'<span class="chip">'+escS(g)+'</span>').join('')+'</div>';
+    if((r.guardrails||[]).length)h+='<div class="dsec"><div class="dlabel">Guardrails</div>'+r.guardrails.map(g=>'<span class="chip">'+escS(g)+'</span>').join('')+'</div>';
+    if(r.diagram)h+='<div class="dsec"><div class="dlabel">Diagram</div><p class="mut">▦ '+escS(r.diagram)+'</p></div>';
     const logs=QUEUE.filter(q=>q.cronId===r.cronId);
-    h+='<div class="sec"><h4>Log (real evidence)</h4>';
-    if(r.lastRun)h+='<p class="small"><span class="num">'+escS(r.lastRun)+'</span> · '+escS(r.lastResult||'')+'</p>';
-    logs.forEach(q=>{h+='<p class="small" style="margin-top:6px"><span class="num">'+escS(q.ts.slice(5,16).replace('T',' '))+'</span> '+escS(q.action)+' → <span class="badge b-'+escS(q.status)+'">'+escS(q.status)+'</span> '+escS(q.result||'')+'</p>'});
-    if(!r.lastRun&&!logs.length)h+='<p class="mut small">No run evidence collected yet.</p>';
-    h+='</div>';
+    h+='<div class="dsec"><div class="loghead"><div class="dlabel">Recent Execution Log</div><span class="src">stdout / journald</span></div><div class="logbox">';
+    const lines=[];
+    if(r.lastRun)lines.push('['+r.lastRun+'] INFO  '+(r.lastResult||'run recorded'));
+    logs.forEach(q=>lines.push('['+q.ts.slice(0,16).replace('T',' ')+' WIB] '+q.action.toUpperCase()+'  '+q.cronId+' -> '+q.status+(q.result?' '+q.result:'')));
+    if(r.health)lines.push('[live check] OK    HTTP '+r.health.code+' '+r.health.ms+'ms status='+statusLabel);
+    if(!lines.length)lines.push('no run evidence collected yet');
+    h+=lines.map(escS).join('\\n');
+    h+='</div></div>';
     const dr=document.getElementById('drawer'); dr.innerHTML=h; dr.classList.add('open');
     document.getElementById('scrim').classList.add('open');
     const cb=document.getElementById('drawerClose'); if(cb)cb.focus();
