@@ -127,7 +127,16 @@ section{scroll-margin-top:68px}
 .kpi .v{font-size:32px;font-weight:700;line-height:1.15;margin:4px 0 2px;letter-spacing:-.02em}
 .kpi .s{color:var(--muted);font-size:11.5px;line-height:1.4}
 /* ---- panels / tables ---- */
-.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;align-items:start}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:12px;align-items:start}
+.grid>.panel{margin-bottom:0}
+.grid>div{display:flex;flex-direction:column;gap:12px}
+.grid>div>.panel{margin-bottom:0}
+/* ---- drag-resize panels ---- */
+.panel.resizable{position:relative;overflow:auto;min-height:120px;min-width:260px;max-width:100%}
+.rz{position:absolute;right:2px;bottom:2px;width:18px;height:18px;cursor:nwse-resize;z-index:5;opacity:.45;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);border-bottom-right-radius:8px;touch-action:none}
+.rz:hover,.rz:focus-visible{opacity:1;border-color:var(--accent-bright)}
+body.rz-drag{cursor:nwse-resize;user-select:none}
+body.rz-drag *{pointer-events:none!important}
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
 .panel .ph{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--border-soft);font-weight:700;font-size:13px}
 .panel .ph .n{margin-left:auto;color:var(--muted);font-weight:500;font-size:12px;text-align:right}
@@ -175,8 +184,8 @@ input[type=time]:focus,input[type=password]:focus{border-color:var(--accent);box
 .dot.ok{background:var(--accent-bright);box-shadow:0 0 0 3px var(--accent-soft)}
 .dot.bad{background:#EF4444;box-shadow:0 0 0 3px var(--red-bg)}
 /* ---- topology + charts ---- */
-.hub{display:flex;flex-direction:column;align-items:center}
-.hub svg{width:100%;max-width:680px;height:auto}
+.hub{display:flex;flex-direction:column;align-items:center;padding:4px 16px 0}
+.hub svg{width:100%;max-width:520px;height:auto}
 .hub .node{cursor:pointer;transform-box:fill-box;transform-origin:center;animation:hubDrift 5s ease-in-out infinite alternate}
 .hub .node:hover,.hub .node:focus-visible{stroke:var(--text);stroke-width:3;outline:none}
 .hub .dept{cursor:pointer;transform-box:fill-box;transform-origin:center;animation:hubPulse 4s ease-in-out infinite}
@@ -202,7 +211,7 @@ input[type=time]:focus,input[type=password]:focus{border-color:var(--accent);box
 .donuttrack{stroke:var(--surface-3)}
 .donutnum{font-family:"Fira Code",monospace;font-size:26px;font-weight:700;fill:var(--text)}
 .donutlab{font-size:11px;fill:var(--muted)}
-.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);padding:0 16px 16px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);padding:2px 16px 10px}
 /* ---- drawer / overlays ---- */
 #tip{position:fixed;pointer-events:none;background:#0B1220;color:#E2E8F0;border:1px solid #2E3B57;border-radius:8px;padding:8px 12px;font-size:12px;display:none;z-index:60;max-width:300px;box-shadow:var(--shadow-lg)}
 #drawer{position:fixed;top:0;right:0;width:452px;max-width:94vw;height:100dvh;background:var(--surface);border-left:1px solid var(--border);box-shadow:var(--shadow-lg);z-index:55;transition:transform .22s ease;transform:translateX(105%);overflow:auto;padding:24px}
@@ -332,7 +341,7 @@ async function renderMap(base) {
   // jobs by 'queue' matched zero rows (the screenshot bug). Default filter is
   // always 'all' on load and is never persisted.
   const kpi = (f, v, k, s, c, action) => `<button class="panel kpi${f === 'all' ? ' sel' : ''}" data-filter="${f}" aria-pressed="${f === 'all'}" style="--kpi-accent:${c || 'var(--accent)'}"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s} — ${action || 'click to list'}</div></button>`;
-  let h = `<div class="top"><span class="logo">fx</span><h1>Company Map</h1><span class="env">Operations console · private · data ${esc(DATA.collectedAt || 'unknown')}${stale() ? ' · STALE — rerun collect.py' : ''}</span><span class="sp"></span><span class="pill"><span class="dot ${SECRET ? 'ok' : 'bad'}"></span>${SECRET ? 'controls armed' : 'controls locked'}</span><button class="btn" id="themeBtn" onclick="toggleTheme()" aria-label="Toggle light or dark theme">Light</button></div>`;
+  let h = `<div class="top"><span class="logo">fx</span><h1>Company Map</h1><span class="env">Operations console · private · data ${esc(DATA.collectedAt || 'unknown')}${stale() ? ' · STALE — rerun collect.py' : ''}</span><span class="sp"></span><span class="pill"><span class="dot ${SECRET ? 'ok' : 'bad'}"></span>${SECRET ? 'controls armed' : 'controls locked'}</span><button class="btn" id="layoutBtn" onclick="resetLayout()" aria-label="Reset panel sizes">Reset layout</button><button class="btn" id="themeBtn" onclick="toggleTheme()" aria-label="Toggle light or dark theme">Light</button></div>`;
   h += `<div class="shell"><nav class="rail" aria-label="Console sections"><span class="railh">Console</span>
     <a href="#overview">Overview</a><a href="#jobsPanel">Jobs</a><a href="#topologyPanel">Topology</a>
     <a href="#autopostPanel">Autopost</a><a href="#productsPanel">Products</a><a href="#opsPanel">Operations</a>
@@ -358,8 +367,8 @@ async function renderMap(base) {
   // topology + charts
   h += `<div class="grid"><section class="panel" id="topologyPanel"><div class="ph">Topology — every dot is a job<span class="n">hover = identity · click dot = detail · click dept = filter</span></div><div class="pb hub">${hubSvg(depts)}</div>
   <div class="legend"><span><span class="dot" style="background:#22C55E"></span>filled = live</span><span><span class="dot" style="background:transparent;border:2px solid #F59E0B"></span>hollow = planned</span><span>dot size = status weight, color = department</span></div></section>
-  <div><section class="panel"><div class="ph">Published posts / day<span class="n">from post-log · click bar</span></div><div class="pb">${barChart()}</div></section>
-  <section class="panel"><div class="ph">Jobs by department<span class="n">click segment to filter</span></div><div class="pb donutwrap">${donut(depts)}<div class="tblwrap" style="flex:1"><table><tbody>${depts.map(d => { const j = REG.filter(r => r.dept === d), l = j.filter(r => r.status === 'live').length; return `<tr class="job" data-deptrow="${esc(d)}"><td><span class="dot" style="background:${color(d)}"></span>${esc(d)}</td><td class="num">${l}/${j.length} live</td><td style="width:34%"><div class="bar"><i style="width:${j.length ? Math.round(l / j.length * 100) : 0}%;background:${color(d)}"></i></div></td></tr>`; }).join('')}</tbody></table></div></div></section></div></div>`;
+  <div><section class="panel" id="chartsPanel"><div class="ph">Published posts / day<span class="n">from post-log · click bar</span></div><div class="pb">${barChart()}</div></section>
+  <section class="panel" id="deptPanel"><div class="ph">Jobs by department<span class="n">click segment to filter</span></div><div class="pb donutwrap">${donut(depts)}<div class="tblwrap" style="flex:1"><table><tbody>${depts.map(d => { const j = REG.filter(r => r.dept === d), l = j.filter(r => r.status === 'live').length; return `<tr class="job" data-deptrow="${esc(d)}"><td><span class="dot" style="background:${color(d)}"></span>${esc(d)}</td><td class="num">${l}/${j.length} live</td><td style="width:34%"><div class="bar"><i style="width:${j.length ? Math.round(l / j.length * 100) : 0}%;background:${color(d)}"></i></div></td></tr>`; }).join('')}</tbody></table></div></div></section></div></div>`;
   // autopost detail
   const ap = (REG.find(r => r.id === 'ig-reel') || {}).detail || {};
   h += `<section class="panel" id="autopostPanel"><div class="ph">Autopost — next, last, stock, failures<span class="n">evidence from post-log + stock buckets</span></div><div class="pb"><div class="grid3">
@@ -420,6 +429,51 @@ async function renderMap(base) {
   }
   function toggleTheme(){const t=document.body.classList.contains('dark')?'light':'dark';try{localStorage.setItem('map-theme',t)}catch(e){}applyTheme(t)}
   try{applyTheme(localStorage.getItem('map-theme')||'dark')}catch(e){applyTheme('dark')}
+  // Drag-resize main panels; sizes persist in localStorage, Reset layout clears.
+  const LAYOUT_KEY='map-layout-v1';
+  const RESIZABLE=['jobsPanel','topologyPanel','chartsPanel','deptPanel','autopostPanel','productsPanel','opsPanel','queuePanel','auditPanel'];
+  function loadLayout(){try{return JSON.parse(localStorage.getItem(LAYOUT_KEY)||'{}')}catch(e){return{}}}
+  function saveLayout(l){try{localStorage.setItem(LAYOUT_KEY,JSON.stringify(l))}catch(e){}}
+  function resetLayout(){try{localStorage.removeItem(LAYOUT_KEY)}catch(e){}
+    RESIZABLE.forEach(id=>{const el=document.getElementById(id);if(el){el.style.width='';el.style.height=''}});
+    toast('Layout reset to compact defaults')}
+  (function initResize(){
+    const layout=loadLayout();
+    RESIZABLE.forEach(id=>{
+      const el=document.getElementById(id); if(!el)return;
+      el.classList.add('resizable');
+      const saved=layout[id];
+      if(saved){if(saved.w)el.style.width=saved.w+'px';if(saved.h)el.style.height=saved.h+'px'}
+      const handle=document.createElement('div');
+      handle.className='rz';handle.tabIndex=0;handle.setAttribute('role','separator');
+      handle.setAttribute('aria-label','Drag to resize panel, arrow keys resize, double-click resets this panel');
+      handle.title='Drag to resize · double-click resets';
+      el.appendChild(handle);
+      const persist=()=>{const l=loadLayout();l[id]={w:Math.round(el.offsetWidth),h:Math.round(el.offsetHeight)};saveLayout(l)};
+      handle.addEventListener('dblclick',e=>{e.preventDefault();el.style.width='';el.style.height='';const l=loadLayout();delete l[id];saveLayout(l)});
+      handle.addEventListener('keydown',e=>{
+        const step=e.shiftKey?40:12;let used=true;
+        if(e.key==='ArrowRight')el.style.width=(el.offsetWidth+step)+'px';
+        else if(e.key==='ArrowLeft')el.style.width=Math.max(260,el.offsetWidth-step)+'px';
+        else if(e.key==='ArrowDown')el.style.height=(el.offsetHeight+step)+'px';
+        else if(e.key==='ArrowUp')el.style.height=Math.max(120,el.offsetHeight-step)+'px';
+        else used=false;
+        if(used){e.preventDefault();persist()}
+      });
+      handle.addEventListener('pointerdown',e=>{
+        e.preventDefault();e.stopPropagation();
+        const sx=e.clientX,sy=e.clientY,sw=el.offsetWidth,sh=el.offsetHeight;
+        document.body.classList.add('rz-drag');
+        const move=ev=>{
+          el.style.width=Math.max(260,sw+ev.clientX-sx)+'px';
+          el.style.height=Math.max(120,sh+ev.clientY-sy)+'px';
+        };
+        const up=()=>{document.body.classList.remove('rz-drag');
+          removeEventListener('pointermove',move);removeEventListener('pointerup',up);persist()};
+        addEventListener('pointermove',move);addEventListener('pointerup',up);
+      });
+    });
+  })();
   let toastTimer;
   function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.display='none',6500)}
   const escS=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
