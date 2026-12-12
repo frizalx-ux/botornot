@@ -40,7 +40,7 @@ body{font-family:ui-sans-system,system-ui,-apple-system,"Segoe UI",sans-serif;ba
 h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;text-align:center;font-size:clamp(30px,5vw,52px);letter-spacing:.14em;margin:6px 0 4px}
 .sub{text-align:center;color:#6f675a;font-size:12.5px;letter-spacing:.08em;margin-bottom:22px}
 .sub b{color:#1c1a17}
-.board{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:16px;align-items:stretch}
+.board{display:grid;grid-template-columns:1fr 1.55fr 1fr;gap:16px;align-items:stretch}
 .col{display:flex;flex-direction:column;gap:16px}
 .panel{background:rgba(255,255,255,.86);border:1px solid #e2dccc;border-radius:14px;padding:16px 18px;
  box-shadow:0 10px 28px rgba(60,50,30,.07)}
@@ -60,7 +60,15 @@ h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;text-align:center
 .bar i{display:block;height:100%;border-radius:99px}
 .hub{background:rgba(255,255,255,.72);border:1px solid #e2dccc;border-radius:18px;box-shadow:0 14px 36px rgba(60,50,30,.09);
  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px 16px;text-align:center}
-.hub svg{max-width:100%;height:auto}
+.hub svg{width:100%;max-width:640px;height:auto}
+.hub .node{transform-box:fill-box;transform-origin:center;animation:hubDrift 5s ease-in-out infinite alternate}
+.hub .dept{transform-box:fill-box;transform-origin:center;animation:hubPulse 4s ease-in-out infinite}
+.hub .ring{transform-box:fill-box;transform-origin:center;animation:hubRing 4s ease-in-out infinite}
+.hub:hover .node,.hub:hover .dept,.hub:hover .ring{animation-play-state:paused}
+@keyframes hubDrift{from{transform:translate(0,0) scale(1)}to{transform:translate(var(--dx,3px),var(--dy,-3px)) scale(1.18)}}
+@keyframes hubPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.22)}}
+@keyframes hubRing{0%,100%{transform:scale(1);opacity:.35}50%{transform:scale(1.18);opacity:.6}}
+@media(prefers-reduced-motion:reduce){.hub .node,.hub .dept,.hub .ring{animation:none}}
 .hub .cap{font-family:Georgia,serif;letter-spacing:.22em;font-size:13px;margin-top:10px}
 .hub .cap2{color:#7a7263;font-size:11.5px;margin-top:4px;max-width:340px;line-height:1.55}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px}
@@ -87,8 +95,8 @@ const color = d => DEPT_COLORS[d] || '#8a8172';
 
 // Center hub: radial node graph, one spoke per department, one node per job.
 function hubSvg(depts) {
-  const cx = 260, cy = 210, R = 150;
-  let s = `<svg viewBox="0 0 520 420" role="img" aria-label="Department hub">`;
+  const cx = 320, cy = 260, R = 195;
+  let s = `<svg viewBox="0 0 640 520" role="img" aria-label="Department hub">`;
   depts.forEach((d, i) => {
     const a = (i / Math.max(depts.length, 1)) * Math.PI * 2 - Math.PI / 2;
     const x = cx + Math.cos(a) * R, y = cy + Math.sin(a) * R * 0.78;
@@ -98,14 +106,15 @@ function hubSvg(depts) {
       const t = jobs.length === 1 ? 0.62 : 0.38 + (j / (jobs.length - 1)) * 0.5;
       const nx = cx + (x - cx) * t + Math.sin(j * 2.4 + i) * 13;
       const ny = cy + (y - cy) * t + Math.cos(j * 2.1 + i) * 11;
-      s += `<circle cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="${r.status === 'live' ? 4.2 : 3.2}" fill="${r.status === 'live' ? color(d) : '#fff'}" stroke="${color(d)}" stroke-width="1.4"><title>${esc(r.title)} — ${esc(r.status)}</title></circle>`;
+      const dx = ((x - cx) / R * 6).toFixed(1), dy = ((y - cy) / R * 6).toFixed(1);
+      s += `<circle class="node" style="--dx:${dx}px;--dy:${dy}px;animation-delay:${(j * 0.45 + i * 0.8).toFixed(2)}s" cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="${r.status === 'live' ? 5.6 : 4.2}" fill="${r.status === 'live' ? color(d) : '#fff'}" stroke="${color(d)}" stroke-width="1.6"><title>${esc(r.title)} — ${esc(r.status)}</title></circle>`;
     });
-    s += `<circle cx="${x}" cy="${y}" r="7" fill="${color(d)}"/>`;
-    const lx = cx + Math.cos(a) * (R + 34), ly = cy + Math.sin(a) * (R + 30) * 0.78;
-    s += `<text x="${lx}" y="${ly}" text-anchor="middle" font-size="11" letter-spacing="2.5" fill="#3a352c" font-family="Georgia,serif">${esc(d.toUpperCase())}</text>`;
+    s += `<circle class="dept" style="animation-delay:${(i * 0.9).toFixed(2)}s" cx="${x}" cy="${y}" r="9" fill="${color(d)}"/>`;
+    const lx = cx + Math.cos(a) * (R + 42), ly = cy + Math.sin(a) * (R + 38) * 0.78;
+    s += `<text x="${lx}" y="${ly}" text-anchor="middle" font-size="13" letter-spacing="3" fill="#3a352c" font-family="Georgia,serif">${esc(d.toUpperCase())}</text>`;
   });
-  s += `<circle cx="${cx}" cy="${cy}" r="17" fill="#1c1a17"/><circle cx="${cx}" cy="${cy}" r="26" fill="none" stroke="#1c1a17" stroke-width="1" opacity=".35"/>`;
-  s += `<text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="10" fill="#9fe8d8" font-family="ui-monospace,monospace">fx</text></svg>`;
+  s += `<circle cx="${cx}" cy="${cy}" r="22" fill="#1c1a17"/><circle class="ring" cx="${cx}" cy="${cy}" r="34" fill="none" stroke="#1c1a17" stroke-width="1.2" opacity=".35"/>`;
+  s += `<text x="${cx}" y="${cy + 5}" text-anchor="middle" font-size="13" fill="#9fe8d8" font-family="ui-monospace,monospace">fx</text></svg>`;
   return s;
 }
 
