@@ -78,12 +78,12 @@ const CSS = `
 }
 html.dark,body.dark{
   color-scheme:dark;
-  --bg:#0F172A; --surface:#1B2336; --surface-2:#232E47; --surface-3:#141C2E;
+  --bg:#07111F; --surface:#0D1B2E; --surface-2:#12253F; --surface-3:#0A1728;
   --border:#2E3B57; --border-soft:#26314A;
   --text:#E2E8F0; --muted:#A8B6CC; --faint:#8FA1BC;
-  --accent:#22C55E; --accent-bright:#4ADE80; --accent-ink:#052E16;
+  --accent:#14B8A6; --accent-bright:#2DD4BF; --accent-ink:#052E16;
   --accent-soft:rgba(34,197,94,.13); --link:#7DD3FC;
-  --topbar:#0B1220; --topbar-text:#E2E8F0; --topbar-muted:#94A3B8;
+  --topbar:#050D18; --topbar-text:#E2E8F0; --topbar-muted:#94A3B8;
   --green-bg:rgba(34,197,94,.16); --green-tx:#4ADE80;
   --amber-bg:rgba(245,158,11,.16); --amber-tx:#FBBF24;
   --red-bg:rgba(239,68,68,.16); --red-tx:#FCA5A5; --red:#F87171;
@@ -108,7 +108,7 @@ body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;background:var
 .top .sp{flex:1}
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--topbar-muted);border:1px solid #2E3B57;border-radius:99px;padding:3px 10px;white-space:nowrap}
 .pill .dot{margin:0}
-.shell{display:grid;grid-template-columns:168px minmax(0,1fr);align-items:start;max-width:1560px;margin:0 auto}
+.shell{display:grid;grid-template-columns:260px minmax(0,1fr);align-items:start;max-width:1560px;margin:0 auto}
 .rail{position:sticky;top:52px;padding:16px 8px 16px 16px;display:flex;flex-direction:column;gap:2px}
 .rail .railh{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--faint);padding:8px 8px 4px}
 .rail a{color:var(--muted);font-weight:500;font-size:12.5px;padding:6px 8px;border-radius:6px;border-left:2px solid transparent}
@@ -237,6 +237,32 @@ input[type=time]:focus,input[type=password]:focus{border-color:var(--accent);box
 .login .err{color:var(--red-tx);background:var(--red-bg);border-radius:6px;padding:8px 12px;font-weight:600;margin-top:16px}
 .foot{color:var(--faint);font-size:11.5px;text-align:center;padding:16px 8px 24px}
 .emptyrow td{text-align:center;color:var(--muted);padding:24px 12px}
+
+.rail{background:var(--surface-3);border-right:1px solid var(--border-soft);min-height:calc(100dvh - 52px);padding:20px 16px}
+.brand{font-family:"Fira Code",monospace;font-weight:700;letter-spacing:.08em;font-size:13px;line-height:1.5}
+.brand span{color:var(--accent-bright)}
+.rail a{display:flex;justify-content:space-between;align-items:center}
+.navcount{font-family:"Fira Code",monospace;font-size:11px;background:var(--surface-2);border:1px solid var(--border-soft);border-radius:99px;padding:0 7px;color:var(--muted)}
+.orch{margin-top:20px;border:1px solid var(--border);border-radius:10px;padding:14px;background:var(--surface)}
+.orch h4{font-family:"Fira Code",monospace;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.orch .row{display:flex;justify-content:space-between;font-size:12px;padding:4px 0;color:var(--muted)}
+.orch .row b{color:var(--text);font-family:"Fira Code",monospace;font-weight:600}
+.kql{flex:0 1 420px;display:flex;align-items:center;gap:8px;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:6px 10px}
+.kql span{font-family:"Fira Code",monospace;font-size:11px;color:var(--accent-bright);font-weight:700}
+.kql input{flex:1;background:transparent;border:none;color:var(--topbar-text);font-family:"Fira Code",monospace;font-size:12px;min-width:80px}
+.kql input:focus{outline:none}
+.clock{font-family:"Fira Code",monospace;font-size:12px;color:var(--topbar-muted);white-space:nowrap}
+.syspill{border-color:var(--accent)!important;color:var(--accent-bright)!important}
+.kpi .pill2{display:inline-block;font-family:"Fira Code",monospace;font-size:10.5px;border:1px solid var(--border);border-radius:99px;padding:1px 8px;color:var(--muted);margin-bottom:8px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{font:inherit;font-size:12px;font-weight:600;border:1px solid var(--border);background:var(--surface-2);color:var(--muted);border-radius:99px;padding:4px 12px;cursor:pointer}
+.seg button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.hub{background-image:radial-gradient(var(--grid) 1px,transparent 1.4px);background-size:18px 18px;border-radius:0 0 10px 10px}
+.pipe{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pipecard{border:1px solid var(--border-soft);border-radius:10px;padding:16px;background:var(--surface-2)}
+.pipecard h4{font-family:"Fira Code",monospace;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.gear{font-size:14px;padding:3px 8px}
+@media(max-width:980px){.pipe{grid-template-columns:1fr}.kql{display:none}.rail{min-height:auto}}
 @media(max-width:1180px){.kpis{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:980px){
   .shell{grid-template-columns:1fr}
@@ -292,7 +318,7 @@ function hubSvg(depts) {
     s += `<text class="deptcount" x="${lx.toFixed(1)}" y="${(ly + 16).toFixed(1)}" text-anchor="${anchor}">${liveN}/${jobs.length} live</text>`;
   });
   s += `<circle cx="${cx}" cy="${cy}" r="24" fill="#0B1220" stroke="#22C55E" stroke-width="1.5"/><circle class="ring" cx="${cx}" cy="${cy}" r="36" fill="none" stroke="#22C55E" stroke-width="1.2" opacity=".35"/>`;
-  s += `<text x="${cx}" y="${cy + 5}" text-anchor="middle" font-size="13" font-weight="700" fill="#4ADE80" font-family="'Fira Code',monospace">fx</text></svg>`;
+  s += `<text x="${cx}" y="${cy + 5}" text-anchor="middle" font-size="10" font-weight="700" fill="#4ADE80" font-family="'Fira Code',monospace">CORE</text></svg>`;
   return s;
 }
 
@@ -330,6 +356,8 @@ function donut(depts) {
   return s;
 }
 
+const ap0 = reg => (reg.find(r => r.id === 'ig-reel') || {}).detail || {};
+const apStock = d => (d.stockEnglish != null ? d.stockEnglish + ' stock' : '—');
 async function renderMap(base) {
   const health = await liveHealth();
   const depts = [...new Set(REG.map(r => r.dept))];
@@ -340,12 +368,33 @@ async function renderMap(base) {
   // Queue KPI is NOT a jobs filter: it scrolls to the queue panel. Filtering
   // jobs by 'queue' matched zero rows (the screenshot bug). Default filter is
   // always 'all' on load and is never persisted.
-  const kpi = (f, v, k, s, c, action) => `<button class="panel kpi${f === 'all' ? ' sel' : ''}" data-filter="${f}" aria-pressed="${f === 'all'}" style="--kpi-accent:${c || 'var(--accent)'}"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s} — ${action || 'click to list'}</div></button>`;
-  let h = `<div class="top"><span class="logo">fx</span><h1>Company Map</h1><span class="env">Operations console · private · data ${esc(DATA.collectedAt || 'unknown')}${stale() ? ' · STALE — rerun collect.py' : ''}</span><span class="sp"></span><span class="pill"><span class="dot ${SECRET ? 'ok' : 'bad'}"></span>${SECRET ? 'controls armed' : 'controls locked'}</span><button class="btn" id="layoutBtn" onclick="resetLayout()" aria-label="Reset panel sizes">Reset layout</button><button class="btn" id="themeBtn" onclick="toggleTheme()" aria-label="Toggle light or dark theme">Light</button></div>`;
-  h += `<div class="shell"><nav class="rail" aria-label="Console sections"><span class="railh">Console</span>
-    <a href="#overview">Overview</a><a href="#jobsPanel">Jobs</a><a href="#topologyPanel">Topology</a>
-    <a href="#autopostPanel">Autopost</a><a href="#productsPanel">Products</a><a href="#opsPanel">Operations</a>
-    <a href="#queuePanel">Control queue</a><a href="#auditPanel">Audit log</a></nav><main class="wrap">`;
+  const kpi = (f, v, k, s, c, action) => `<button class="panel kpi${f === 'all' ? ' sel' : ''}" data-filter="${f}" aria-pressed="${f === 'all'}" style="--kpi-accent:${c || 'var(--accent)'}"><span class="pill2">${f.toUpperCase()}</span><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s} — ${action || 'click to list'}</div></button>`;
+  const allOk = healthy === products.filter(r => r.url).length;
+  let h = `<div class="top"><span class="logo">fx</span><h1>OPS CONTROL</h1><span class="pill syspill"><span class="dot ${allOk ? 'ok' : 'bad'}"></span>${allOk ? 'All Systems' : 'Degraded'} · ${healthy}/${products.filter(r => r.url).length} products 200</span>
+  <label class="kql"><span>KQL</span><input id="kql" placeholder="dept:Content  status:live  schedule:19:05  or text…" aria-label="Filter jobs, KQL style"></label>
+  <span class="sp"></span><span class="clock" id="wibClock">--:--:-- WIB</span>
+  <span class="pill"><span class="dot ${SECRET ? 'ok' : 'bad'}"></span>${SECRET ? 'controls armed' : 'controls locked'}</span>
+  <button class="btn" onclick="location.reload()" aria-label="Refresh data">↻ Refresh</button>
+  <button class="btn" id="layoutBtn" onclick="resetLayout()" aria-label="Reset panel sizes">Reset layout</button><button class="btn" id="themeBtn" onclick="toggleTheme()" aria-label="Toggle light or dark theme">Light</button></div>`;
+  h += `<div class="shell"><nav class="rail" aria-label="Console sections">
+    <div class="brand">FX-STUDIO<br><span>OPS CONTROL</span></div>
+    <span class="railh">Console</span>
+    <a href="#overview">Overview <span class="navcount">${REG.length}</span></a>
+    <a href="#jobsPanel">Jobs <span class="navcount">${REG.length}</span></a>
+    <a href="#topologyPanel">Topology <span class="navcount">${depts.length} dept</span></a>
+    <a href="#autopostPanel">Autopost <span class="navcount">${apStock(ap0(REG))}</span></a>
+    <a href="#productsPanel">Products <span class="navcount">${products.length}</span></a>
+    <a href="#opsPanel">Operations <span class="navcount">${crons.length} crons</span></a>
+    <a href="#queuePanel">Control queue <span class="navcount">${pending}</span></a>
+    <a href="#auditPanel">Audit log <span class="navcount">${audit.length}</span></a>
+    <div class="orch"><h4>Orchestrator</h4>
+      <div class="row"><span>Poller</span><b>5m</b></div>
+      <div class="row"><span>Controls</span><b>${SECRET ? 'armed' : 'locked'}</b></div>
+      <div class="row"><span>Pending</span><b>${pending}</b></div>
+      <div class="row"><span>Products 200</span><b>${healthy}/${products.filter(r => r.url).length}</b></div>
+      <div class="row"><span>Snapshot</span><b>${esc((DATA.collectedAt || 'unknown').slice(5, 16).replace('T', ' '))}</b></div>
+      <div class="row"><span>Data</span><b>${stale() ? 'STALE' : 'fresh'}</b></div>
+    </div></nav><main class="wrap">`;
   h += `<section id="overview"><div class="kpis">
     ${kpi('all', REG.length, 'Jobs mapped', depts.join(' · '))}
     ${kpi('live', live.length, 'Live now', healthy + '/' + products.filter(r => r.url).length + ' products HTTP 200', '#22C55E')}
@@ -353,16 +402,18 @@ async function renderMap(base) {
     ${kpi('dept', depts.length, 'Departments', depts.map(d => d + ' ' + REG.filter(r => r.dept === d).length).join(' · '), '#38BDF8')}
     ${kpi('queue', pending, 'Control requests pending', queue.length + ' total this boot', '#60A5FA', 'click to view queue')}</div></section>`;
   // drill-down job list (KPI / dept / chart click target) — default: all jobs
-  h += `<section class="panel" id="jobsPanel"><div class="ph"><span id="jobsTitle">All jobs</span><span class="n"><span id="jobsCount" class="num">${REG.length} of ${REG.length} shown</span> · click a row for detail <button class="btn" onclick="setFilter('all')">Reset filter</button></span></div>
-  <div class="tblwrap"><table><thead><tr><th>Job</th><th>Dept</th><th>Status</th><th>Schedule</th><th>Last run → result</th><th>Next</th></tr></thead><tbody>`;
+  h += `<section class="panel" id="jobsPanel"><div class="ph"><span id="jobsTitle">All jobs</span><span class="n"><span id="jobsCount" class="num">${REG.length} of ${REG.length} shown</span></span></div>
+  <div class="pb" style="padding-bottom:0"><div class="seg" id="segFilters">${['all','live','planned',...depts].map(f=>`<button data-seg="${f}" class="${f==='all'?'on':''}">${f}</button>`).join('')}</div></div>
+  <div class="tblwrap"><table><thead><tr><th>Job</th><th>Dept</th><th>Status</th><th>Schedule</th><th>Last run → result</th><th>Next</th><th>Controls</th></tr></thead><tbody>`;
   for (const r of REG) {
     h += `<tr class="job" data-job="${esc(r.id)}" data-status="${esc(r.status)}" data-dept="${esc(r.dept)}"><td><b>${esc(r.title)}</b><div class="mut small">${esc(r.desc || '')}</div></td>
     <td><span class="chip" style="border-color:${color(r.dept)};color:${color(r.dept)}">${esc(r.dept)}</span></td>
     <td><span class="badge b-${esc(r.status)}">${esc(r.status)}</span></td><td class="mut">${esc(r.schedule || r.cadence || '')}</td>
     <td>${r.lastRun ? '<span class="num">' + esc(r.lastRun) + '</span><div class="mut small">' + esc(r.lastResult || '') + '</div>' : '<span class="mut">no run evidence collected</span>'}</td>
-    <td class="mut num">${esc(r.nextRun || (r.kind === 'product' ? '24/7' : '—'))}</td></tr>`;
+    <td class="mut num">${esc(r.nextRun || (r.kind === 'product' ? '24/7' : '—'))}</td>
+    <td>${r.cronId ? `<div class="ctlrow"><button class="btn" ${SECRET?'':'disabled'} onclick="event.stopPropagation();ctl('run','${esc(r.cronId)}')">Run</button><button class="btn danger" ${SECRET?'':'disabled'} onclick="event.stopPropagation();ctl('disable','${esc(r.cronId)}')">Stop</button><button class="btn gear" aria-label="Inspect ${esc(r.title)}" onclick="event.stopPropagation();openJob('${esc(r.id)}')">⚙</button></div>` : r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open ↗</a>` : '<span class="mut">—</span>'}</td></tr>`;
   }
-  h += `<tr class="emptyrow" id="jobsEmpty" style="display:none"><td colspan="6">No jobs match this filter. <button class="btn" onclick="setFilter('all')">Show all jobs</button></td></tr>`;
+  h += `<tr class="emptyrow" id="jobsEmpty" style="display:none"><td colspan="7">No jobs match this filter. <button class="btn" onclick="setFilter('all')">Show all jobs</button></td></tr>`;
   h += `</tbody></table></div></section>`;
   // topology + charts
   h += `<div class="grid"><section class="panel" id="topologyPanel"><div class="ph">Topology — every dot is a job<span class="n">hover = identity · click dot = detail · click dept = filter</span></div><div class="pb hub">${hubSvg(depts)}</div>
@@ -371,11 +422,11 @@ async function renderMap(base) {
   <section class="panel" id="deptPanel"><div class="ph">Jobs by department<span class="n">click segment to filter</span></div><div class="pb donutwrap">${donut(depts)}<div class="tblwrap" style="flex:1"><table><tbody>${depts.map(d => { const j = REG.filter(r => r.dept === d), l = j.filter(r => r.status === 'live').length; return `<tr class="job" data-deptrow="${esc(d)}"><td><span class="dot" style="background:${color(d)}"></span>${esc(d)}</td><td class="num">${l}/${j.length} live</td><td style="width:34%"><div class="bar"><i style="width:${j.length ? Math.round(l / j.length * 100) : 0}%;background:${color(d)}"></i></div></td></tr>`; }).join('')}</tbody></table></div></div></section></div></div>`;
   // autopost detail
   const ap = (REG.find(r => r.id === 'ig-reel') || {}).detail || {};
-  h += `<section class="panel" id="autopostPanel"><div class="ph">Autopost — next, last, stock, failures<span class="n">evidence from post-log + stock buckets</span></div><div class="pb"><div class="grid3">
-    <div><b>Next post</b>${ap.nextPost ? `<p style="margin-top:8px"><span class="num">${esc(ap.nextPost.date)}</span> · ${esc(ap.nextPost.hook)}</p><p class="mut small mono">${esc(ap.nextPost.file)}</p><p class="mut small">ready asset, publishes real-time (scheduling API 403)</p>` : '<p class="mut" style="margin-top:8px">No ready asset queued.</p>'}
+  h += `<section class="panel" id="autopostPanel"><div class="ph">Autopost — next, last, stock, failures<span class="n">evidence from post-log + stock buckets</span></div><div class="pb"><div class="pipe">
+    <div class="pipecard"><h4>① Next in pipeline</h4>${ap.nextPost ? `<p style="margin-top:8px"><span class="num">${esc(ap.nextPost.date)}</span> · ${esc(ap.nextPost.hook)}</p><p class="mut small mono">${esc(ap.nextPost.file)}</p><p class="mut small">ready asset, publishes real-time (scheduling API 403)</p>` : '<p class="mut" style="margin-top:8px">No ready asset queued.</p>'}
     <p class="small" style="margin-top:8px">Reel next: <span class="num">${esc((REG.find(r => r.id === 'ig-reel') || {}).nextRun || '')}</span> · Tips next: <span class="num">${esc((REG.find(r => r.id === 'ig-tips') || {}).nextRun || '')}</span></p></div>
-    <div><b>Last posted</b>${(ap.lastPosted || []).map(p => `<p style="margin-top:8px"><span class="num">${esc(p.date)}</span> · ${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.hook)} ↗</a>` : esc(p.hook)}</p>`).join('') || '<p class="mut" style="margin-top:8px">None collected.</p>'}</div>
-    <div><b>Stock &amp; failures</b><p style="margin-top:8px">English reels: <b class="num">${ap.stockEnglish ?? '?'}</b> · B minimal: <b class="num">${ap.stockB ?? '?'}</b> · published total: <b class="num">${ap.publishedTotal ?? '?'}</b></p>
+    <div class="pipecard"><h4>② Last posted</h4>${(ap.lastPosted || []).map(p => `<p style="margin-top:8px"><span class="num">${esc(p.date)}</span> · ${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.hook)} ↗</a>` : esc(p.hook)}</p>`).join('') || '<p class="mut" style="margin-top:8px">None collected.</p>'}</div>
+    <div class="pipecard"><h4>③ Stock &amp; failures</h4><p style="margin-top:8px">English reels: <b class="num">${ap.stockEnglish ?? '?'}</b> · B minimal: <b class="num">${ap.stockB ?? '?'}</b> · published total: <b class="num">${ap.publishedTotal ?? '?'}</b></p>
     ${(ap.failures || []).map(f => `<p class="small" style="margin-top:6px"><span class="badge b-stale">known</span> ${esc(f)}</p>`).join('')}</div>
   </div></div></section>`;
   // products cards
@@ -387,7 +438,8 @@ async function renderMap(base) {
     <p class="mut small">${esc(r.desc || '')}</p><p style="margin:12px 0 8px">${htxt}</p>
     ${r.url ? `<a class="url" href="${esc(r.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(r.url.replace('https://', ''))} ↗</a>` : '<span class="mut small">no live URL — planned</span>'}
     <p style="margin-top:12px">${(r.guardrails || []).map(g => `<span class="chip">${esc(g)}</span>`).join('')}</p>
-    ${r.diagram ? `<p class="mut small" style="margin-top:8px">▦ ${esc(r.diagram)}</p>` : ''}</div>`;
+    ${r.diagram ? `<p class="mut small" style="margin-top:8px">▦ ${esc(r.diagram)}</p>` : ''}
+    <p style="margin-top:12px"><span class="chip">${esc(r.cadence || '')}</span><span class="chip">${esc(r.dept)}</span> <button class="btn" onclick="event.stopPropagation();openJob('${esc(r.id)}')">Inspect ⚙</button></p></div>`;
   }
   h += `</div></section>`;
   // operations controls — rows always render from registry cronIds
@@ -416,8 +468,9 @@ async function renderMap(base) {
   h += `<p class="foot">Private ops console · every number drills to its jobs · snapshot <span class="num">${esc(DATA.collectedAt || 'unknown')}</span>${stale() ? ' (STALE)' : ''} · queue in-memory (restart clears pending)</p></main></div>
   <div id="scrim" onclick="closeDrawer()"></div><aside id="drawer" aria-label="Job detail"></aside>`;
   const clientReg = REG.map(r => ({ ...r, health: health[r.id] || null }));
+  const clientQueue = queue.slice(0, 20);
   h += `<script>
-  const BASE=${JSON.stringify(base)}, REG=${JSON.stringify(clientReg)}, SECRET_ON=${SECRET ? 'true' : 'false'};
+  const BASE=${JSON.stringify(base)}, REG=${JSON.stringify(clientReg)}, QUEUE=${JSON.stringify(clientQueue)}, SECRET_ON=${SECRET ? 'true' : 'false'};
   const byId=Object.fromEntries(REG.map(r=>[r.id,r]));
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const scrollToEl=el=>el&&el.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});
@@ -540,7 +593,7 @@ async function renderMap(base) {
       h+='</div>';
     }
     if((r.guardrails||[]).length)h+='<div class="sec"><h4>Guardrails</h4>'+r.guardrails.map(g=>'<span class="chip">'+escS(g)+'</span>').join('')+'</div>';
-    h+='<div class="sec"><h4>Actions</h4>';
+    h+='<div class="sec"><h4>Runtime controls · schedule</h4>';
     if(r.url)h+='<p><a href="'+escS(r.url)+'" target="_blank" rel="noopener">Open live ↗ '+escS(r.url.replace('https://',''))+'</a></p>';
     if(r.cronId){
       const dis=SECRET_ON?'':' disabled';
@@ -549,6 +602,12 @@ async function renderMap(base) {
       if(!SECRET_ON)h+='<p class="mut small" style="margin-top:8px">Controls locked — MAP_CONTROL_SECRET unset.</p>';
     }
     if(!r.url&&!r.cronId)h+='<p class="mut">No live link or cron control for this node yet — planned/platform node.</p>';
+    h+='</div>';
+    const logs=QUEUE.filter(q=>q.cronId===r.cronId);
+    h+='<div class="sec"><h4>Log (real evidence)</h4>';
+    if(r.lastRun)h+='<p class="small"><span class="num">'+escS(r.lastRun)+'</span> · '+escS(r.lastResult||'')+'</p>';
+    logs.forEach(q=>{h+='<p class="small" style="margin-top:6px"><span class="num">'+escS(q.ts.slice(5,16).replace('T',' '))+'</span> '+escS(q.action)+' → <span class="badge b-'+escS(q.status)+'">'+escS(q.status)+'</span> '+escS(q.result||'')+'</p>'});
+    if(!r.lastRun&&!logs.length)h+='<p class="mut small">No run evidence collected yet.</p>';
     h+='</div>';
     const dr=document.getElementById('drawer'); dr.innerHTML=h; dr.classList.add('open');
     document.getElementById('scrim').classList.add('open');
@@ -577,6 +636,24 @@ async function renderMap(base) {
   }
   function resched(cronId){const v=document.getElementById('t-'+cronId).value;if(!v){toast('Pick a time first');return}ctl('reschedule',cronId,{time:v})}
   function reschedD(cronId){const v=document.getElementById('dt-'+cronId).value;if(!v){toast('Pick a time first');return}ctl('reschedule',cronId,{time:v})}
+  document.querySelectorAll('[data-seg]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-seg]').forEach(x=>x.classList.toggle('on',x===b));setFilter(b.dataset.seg,{scroll:false})});
+  const kql=document.getElementById('kql');
+  if(kql)kql.addEventListener('input',()=>{
+    const q=kql.value.trim().toLowerCase();let n=0;
+    document.querySelectorAll('#jobsPanel tr.job').forEach(tr=>{
+      const r=byId[tr.dataset.job]||{};
+      let show=!q;
+      if(q.startsWith('dept:'))show=(r.dept||'').toLowerCase().includes(q.slice(5));
+      else if(q.startsWith('status:'))show=(r.status||'').toLowerCase().includes(q.slice(7));
+      else if(q.startsWith('schedule:'))show=((r.schedule||'')+' '+(r.cadence||'')).toLowerCase().includes(q.slice(9));
+      else show=((r.title||'')+' '+(r.desc||'')+' '+(r.dept||'')).toLowerCase().includes(q);
+      tr.style.display=show?'':'none';if(show)n++;
+    });
+    document.getElementById('jobsCount').textContent=n+' of '+REG.length+' shown';
+    document.getElementById('jobsEmpty').style.display=n?'none':'';
+  });
+  function tickClock(){const el=document.getElementById('wibClock');if(el)el.textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Jakarta',hour12:false})+' WIB'}
+  tickClock();setInterval(tickClock,1000);
   </script>`;
   return h;
 }
