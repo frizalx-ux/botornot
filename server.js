@@ -359,7 +359,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.png': 'image/png', '.jpg':
 const { handleMap } = require('./map');
 const server = http.createServer((req, res) => {
   const url = req.url.split('?')[0];
-  const host = (req.headers.host || '').split(':')[0].toLowerCase();
+  const host = ((req.headers['x-forwarded-host'] || req.headers.host || '') + '').split(',')[0].split(':')[0].trim().toLowerCase();
   if (host.startsWith('map.')) return handleMap(req, res, '');
   if (url === '/map' || url.startsWith('/map/')) return handleMap(req, res, '/map');
   if (url === '/health') { res.writeHead(200, { 'Content-Type': 'application/json' });
