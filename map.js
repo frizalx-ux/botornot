@@ -411,7 +411,7 @@ async function renderMap(base) {
     <td><span class="badge b-${esc(r.status)}">${esc(r.status)}</span></td><td class="mut">${esc(r.schedule || r.cadence || '')}</td>
     <td>${r.lastRun ? '<span class="num">' + esc(r.lastRun) + '</span><div class="mut small">' + esc(r.lastResult || '') + '</div>' : '<span class="mut">no run evidence collected</span>'}</td>
     <td class="mut num">${esc(r.nextRun || (r.kind === 'product' ? '24/7' : '—'))}</td>
-    <td>${r.cronId ? `<div class="ctlrow"><button class="btn" ${SECRET?'':'disabled'} onclick="event.stopPropagation();ctl('run','${esc(r.cronId)}')">Run</button><button class="btn danger" ${SECRET?'':'disabled'} onclick="event.stopPropagation();ctl('disable','${esc(r.cronId)}')">Stop</button><button class="btn gear" aria-label="Inspect ${esc(r.title)}" onclick="event.stopPropagation();openJob('${esc(r.id)}')">⚙</button></div>` : r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open ↗</a>` : '<span class="mut">—</span>'}</td></tr>`;
+    <td>${r.cronId ? `<div class="ctlrow"><button class="btn" ${SECRET?'':'disabled'} onclick="event.stopPropagation();ctl('run','${esc(r.cronId)}')">Run</button><button class="btn danger" ${SECRET?'':'disabled'} onclick="event.stopPropagation();ctl('disable','${esc(r.cronId)}')">Stop</button><button class="btn gear" aria-label="Inspect ${esc(r.title)}" onclick="event.stopPropagation();openJob('${esc(r.id)}')">Inspect</button></div>` : r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open ↗</a>` : '<span class="mut">—</span>'}</td></tr>`;
   }
   h += `<tr class="emptyrow" id="jobsEmpty" style="display:none"><td colspan="7">No jobs match this filter. <button class="btn" onclick="setFilter('all')">Show all jobs</button></td></tr>`;
   h += `</tbody></table></div></section>`;
@@ -452,7 +452,7 @@ async function renderMap(base) {
     <td class="small"><span class="num">${esc(r.lastRun || 'no evidence')}</span><div class="mut">→ <span class="num">${esc(r.nextRun || '')}</span></div></td>
     <td><div class="ctlrow"><button class="btn primary" ${dis} onclick="ctl('enable','${esc(r.cronId)}')">Start</button>
     <button class="btn danger" ${dis} onclick="ctl('disable','${esc(r.cronId)}')">Stop</button>
-    <button class="btn" ${dis} onclick="ctl('run','${esc(r.cronId)}')">Run now</button></div></td>
+    <button class="btn" ${dis} onclick="ctl('run','${esc(r.cronId)}')">Run now</button><button class="btn" onclick="openJob('${esc(r.id)}')">Inspect</button></div></td>
     <td style="white-space:nowrap"><input type="time" id="t-${esc(r.cronId)}" aria-label="New daily time for ${esc(r.title)}"> <button class="btn" ${dis} onclick="resched('${esc(r.cronId)}')">Apply</button></td></tr>`;
   }
   if (!crons.length) h += `<tr><td colspan="5" class="mut">No cron jobs in registry — registry env is stale; rerun collect.py and push MAP_REGISTRY_JSON.</td></tr>`;
@@ -574,6 +574,14 @@ async function renderMap(base) {
     const d=r.detail||{};
     let h='<button class="btn" id="drawerClose" onclick="closeDrawer()">✕ Close</button>';
     h+='<h2>'+escS(r.title)+'</h2><span class="badge b-'+escS(r.status)+'">'+escS(r.status)+'</span> <span class="chip">'+escS(r.dept)+'</span> <span class="chip">'+escS(r.kind)+'</span>';
+    h+='<div class="sec" style="margin-top:18px"><h4>Runtime controls</h4>';
+    if(r.cronId){const dis=SECRET_ON?'':' disabled';
+      h+='<p class="ctlrow"><button class="btn primary" style="flex:1;padding:12px"'+dis+' onclick="ctl(\'enable\',\''+escS(r.cronId)+'\')">▶ Start</button><button class="btn danger" style="flex:1;padding:12px"'+dis+' onclick="ctl(\'disable\',\''+escS(r.cronId)+'\')">■ Stop</button><button class="btn" style="flex:1;padding:12px"'+dis+' onclick="ctl(\'run\',\''+escS(r.cronId)+'\')">↻ Run now</button></p>';
+      h+='<p style="margin-top:12px;display:flex;gap:8px"><input type="time" id="dt-'+escS(r.cronId)+'" aria-label="New daily time" style="flex:1"> <button class="btn primary"'+dis+' onclick="reschedD(\''+escS(r.cronId)+'\')">Apply schedule</button></p>';
+      if(!SECRET_ON)h+='<p class="mut small" style="margin-top:8px">Controls locked — MAP_CONTROL_SECRET unset.</p>';
+    } else if(r.url){h+='<p class="ctlrow"><a class="btn primary" style="flex:1;padding:12px;text-align:center" href="'+escS(r.url)+'" target="_blank" rel="noopener">Open live ↗</a></p><p class="mut small" style="margin-top:8px">24/7 service — no cron Start/Stop; control via its own admin.</p>';}
+    else h+='<p class="mut">Planned — no runtime control yet.</p>';
+    h+='</div>';
     h+='<div class="sec"><h4>What it does</h4><p>'+escS(r.desc||'No description collected.')+'</p></div>';
     h+='<div class="sec"><h4>Evidence</h4><div class="kv">';
     h+='<b>Schedule</b><span>'+escS(r.schedule||r.cadence||'—')+'</span>';
@@ -593,16 +601,6 @@ async function renderMap(base) {
       h+='</div>';
     }
     if((r.guardrails||[]).length)h+='<div class="sec"><h4>Guardrails</h4>'+r.guardrails.map(g=>'<span class="chip">'+escS(g)+'</span>').join('')+'</div>';
-    h+='<div class="sec"><h4>Runtime controls · schedule</h4>';
-    if(r.url)h+='<p><a href="'+escS(r.url)+'" target="_blank" rel="noopener">Open live ↗ '+escS(r.url.replace('https://',''))+'</a></p>';
-    if(r.cronId){
-      const dis=SECRET_ON?'':' disabled';
-      h+='<p class="ctlrow" style="margin-top:12px"><button class="btn primary"'+dis+' onclick="ctl(\\'enable\\',\\''+escS(r.cronId)+'\\')">Start</button><button class="btn danger"'+dis+' onclick="ctl(\\'disable\\',\\''+escS(r.cronId)+'\\')">Stop</button><button class="btn"'+dis+' onclick="ctl(\\'run\\',\\''+escS(r.cronId)+'\\')">Run now</button></p>';
-      h+='<p style="margin-top:12px"><input type="time" id="dt-'+escS(r.cronId)+'" aria-label="New daily time"> <button class="btn"'+dis+' onclick="reschedD(\\''+escS(r.cronId)+'\\')">Reschedule daily</button></p>';
-      if(!SECRET_ON)h+='<p class="mut small" style="margin-top:8px">Controls locked — MAP_CONTROL_SECRET unset.</p>';
-    }
-    if(!r.url&&!r.cronId)h+='<p class="mut">No live link or cron control for this node yet — planned/platform node.</p>';
-    h+='</div>';
     const logs=QUEUE.filter(q=>q.cronId===r.cronId);
     h+='<div class="sec"><h4>Log (real evidence)</h4>';
     if(r.lastRun)h+='<p class="small"><span class="num">'+escS(r.lastRun)+'</span> · '+escS(r.lastResult||'')+'</p>';
