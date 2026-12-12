@@ -84,12 +84,23 @@ input[type=time]{font:inherit;font-size:12px;border:1px solid #B9C4D6;border-rad
 .login input{width:100%;padding:10px 12px;font:inherit;border:1px solid #B9C4D6;border-radius:5px;margin:10px 0}
 .login button{width:100%;padding:10px}
 .foot{color:#69707D;font-size:11.5px;text-align:center;padding:14px}
+
+body.dark{background:#101216;color:#E6EAF0}
+body.dark .panel{background:#171A21;border-color:#2A2F3A;box-shadow:none}
+body.dark .panel .ph{border-color:#2A2F3A}body.dark th{background:#1D212B;border-color:#2A2F3A;color:#98A2B3}
+body.dark td{border-color:#232833}body.dark tr:hover td{background:#1B1F28}
+body.dark .mut,body.dark .kpi .k,body.dark .panel .ph .n,body.dark .foot{color:#98A2B3}
+body.dark .chip{background:#232833;border-color:#343B4A;color:#C7CEDA}
+body.dark .bar{background:#232833}body.dark .btn{background:#1D212B;border-color:#343B4A;color:#E6EAF0}
+body.dark .btn.primary{background:#0077CC;color:#fff}body.dark input[type=time]{background:#1D212B;border-color:#343B4A;color:#E6EAF0}
+body.dark a{color:#4DA3E8}
+#themeBtn{cursor:pointer}
 @media(max-width:980px){.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
 `;
 
 function page(res, code, body) {
   res.writeHead(code, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow', 'X-Content-Type-Options': 'nosniff' });
-  res.end(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>fx Company Map</title><style>${CSS}</style></head><body>${body}<div class="mascot" aria-hidden="true">[o_o]</div><div id="toast"></div></body></html>`);
+  res.end(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>fx Company Map</title><script>try{if(localStorage.getItem('map-theme')==='dark')document.documentElement.classList.add('dark-pre')}catch(e){}</script><style>html.dark-pre body{background:#101216}</style><style>${CSS}</style></head><body>${body}<div class="mascot" aria-hidden="true">[o_o]</div><div id="toast"></div></body></html>`);
 }
 const json = (res, code, obj) => { res.writeHead(code, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); res.end(JSON.stringify(obj)); };
 
@@ -127,7 +138,7 @@ function renderMap(base) {
   const products = REG.filter(r => r.dept === 'Products');
   const crons = REG.filter(r => r.cronId);
   const pending = queue.filter(q => q.status === 'pending').length;
-  let h = `<div class="top"><span class="logo">fx</span><h1>Company Map</h1><span class="env">Operations console · private</span><span class="sp"></span><span class="env">${SECRET ? 'controls armed' : 'controls locked — MAP_CONTROL_SECRET unset'}</span></div><div class="wrap">`;
+  let h = `<div class="top"><span class="logo">fx</span><h1>Company Map</h1><span class="env">Operations console · private</span><span class="sp"></span><span class="env">${SECRET ? 'controls armed' : 'controls locked — MAP_CONTROL_SECRET unset'}</span><button class="btn" id="themeBtn" onclick="toggleTheme()">Dark</button></div><div class="wrap">`;
   h += `<div class="kpis">
     <div class="panel kpi"><div class="v">${REG.length}</div><div class="k">Jobs mapped</div></div>
     <div class="panel kpi"><div class="v" style="color:#137333">${live}</div><div class="k">Live now</div></div>
@@ -171,6 +182,9 @@ function renderMap(base) {
   h += `<p class="foot">Private ops console · auth required · status from registry, never marketing · queue is in-memory (restart clears pending)</p></div>`;
   h += `<script>
   const BASE=${JSON.stringify(base)};
+  function applyTheme(t){document.body.classList.toggle('dark',t==='dark');const b=document.getElementById('themeBtn');if(b)b.textContent=t==='dark'?'Light':'Dark'}
+  function toggleTheme(){const t=document.body.classList.contains('dark')?'light':'dark';try{localStorage.setItem('map-theme',t)}catch(e){}applyTheme(t)}
+  try{applyTheme(localStorage.getItem('map-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))}catch(e){}
   function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',6000)}
   async function ctl(action,cronId,params){
     if(!confirm(action.toUpperCase()+' '+cronId+' ? Request goes to signed queue; Muse poller executes and reports on WhatsApp.'))return;
