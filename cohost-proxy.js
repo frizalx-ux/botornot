@@ -18,7 +18,8 @@ const server = http.createServer((req, res) => {
   const port = target(req);
   const headers = { ...req.headers, host: effectiveHost(req) };
   delete headers['x-cohost-host'];
-  const up = http.request({ host: '127.0.0.1', port, path: req.url, method: req.method, headers }, (ur) => {
+  const path = (effectiveHost(req).startsWith('map.') && req.url !== '/map' && !req.url.startsWith('/map/')) ? '/map' + (req.url === '/' ? '' : req.url) : req.url;
+  const up = http.request({ host: '127.0.0.1', port, path, method: req.method, headers }, (ur) => {
     res.writeHead(ur.statusCode, ur.headers);
     ur.pipe(res);
   });
