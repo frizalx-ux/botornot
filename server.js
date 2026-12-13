@@ -8,6 +8,7 @@ const crypto = require('crypto');
 
 // Load parent .env (Botkeep cohost: env vars live in freellmapi .env, not shell)
 try { for (const f of [path.join(__dirname,'..','.env'), path.join(__dirname,'.env')]) { try { for (const line of fs.readFileSync(f,'utf8').split(/\n/)) { const m=line.match(/^([A-Z0-9_]+)=(.*)$/); if (m && !process.env[m[1]]) process.env[m[1]]=m[2].replace(/^['"]|['"]$/g,''); } } catch {} } } catch {}
+if (!process.env.MAP_REGISTRY_JSON && process.env.MAP_REGISTRY_JSON_1) process.env.MAP_REGISTRY_JSON = (process.env.MAP_REGISTRY_JSON_1||'') + (process.env.MAP_REGISTRY_JSON_2||'');
 const PORT = parseInt(process.env.SERVER_PORT || process.env.PORT || '3000', 10);
 const GAME_SECONDS = +(process.env.GAME_SECONDS || 120);
 const QUEUE_MS = +(process.env.QUEUE_MS || 5000); // wait for human before AI backfill
