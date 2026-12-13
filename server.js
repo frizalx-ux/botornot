@@ -381,5 +381,5 @@ server.on('upgrade', (req, socket) => {
   const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
   new WSClient(socket, ip);
 });
-if (require.main === module) server.listen(PORT, '0.0.0.0', () => console.log(`BotOrNot on :${PORT} ai=${AMD_API_KEY ? 'amd' : 'canned-fallback'}`));
+if (require.main === module) server.listen(PORT, '0.0.0.0', () => console.log(`BotOrNot on :${PORT} ai=${GROQ_API_KEY ? 'groq' : (AMD_API_KEY ? 'amd' : 'canned-fallback')}`));
 module.exports = { filterMessage, PERSONAS, personaPrompt, pickVariants, nextCanned, aiReply, server };
