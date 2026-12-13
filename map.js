@@ -321,7 +321,7 @@ input[type=time]:focus,input[type=password]:focus{border-color:var(--accent);box
 html.dark,body.dark{--bg:#030712;--surface:#0A1120;--surface-2:#0D1526;--surface-3:#060E18;--border:#1E293B;--border-soft:#1E293B;--text:#E6F1F8;--muted:#8FA6B8;--faint:#5F7A8D;--accent:#2DD4BF;--accent-bright:#2DD4BF;--accent-ink:#04211C;--link:#22D3EE;--topbar:#050B16;--green-bg:rgba(52,211,153,.14);--green-tx:#34D399;--amber-bg:rgba(245,158,11,.14);--amber-tx:#F59E0B;--red-bg:rgba(248,113,113,.13);--red-tx:#F87171;--red:#F87171;--grid:rgba(148,163,184,.14)}
 body{background:#000}
 .wrap{display:flex;flex-direction:column}
-#overview{order:1}.topo-grid{order:2}#jobsPanel{order:3}#autopostPanel{order:4}#productsPanel{order:5}#opsPanel{order:6}.queue-grid{order:7}.foot{order:8}
+#overview{order:1}.topo-grid{order:2}#jobsPanel{order:3}#autopostPanel{order:4}#productsPanel{order:5}.queue-grid{order:6}.foot{order:8}
 .top{margin:10px 10px 0;border:1px solid var(--border);border-radius:16px;top:10px;background:rgba(5,11,22,.97);min-height:64px;padding:10px 14px;gap:14px}
 .panel{border-radius:16px;background:linear-gradient(180deg,#0B1424,#0A1120);border-color:#1E293B;margin-bottom:16px}
 .panel .ph{border-bottom:none;padding:20px 22px 4px;font-size:17px;align-items:flex-start;flex-wrap:wrap}
@@ -453,6 +453,49 @@ td .jobdesc{color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidd
   .mascot{display:none}
 }
 
+
+/* KQL global filter + Gemini sidebar drawer */
+.kql{position:relative}
+.kql .kqlx{display:none;background:none;border:none;color:#94A3B8;font-size:15px;cursor:pointer;width:32px;height:32px;flex:none;align-items:center;justify-content:center;border-radius:7px}
+.kql.hasq .kqlx{display:inline-flex}
+.kql .kqlx:hover{color:#fff;background:#16233A}
+.hub .node.dim,.hub .hit.dim{opacity:.07;pointer-events:none}
+.hub .dept.dim,.hub .deptlabel.dim,.hub .deptcount.dim{opacity:.18}
+.donutseg.dim{opacity:.15}
+.drow.dim{opacity:.35}
+.emptybox{display:none;text-align:center;color:var(--muted);padding:28px 18px;font-family:"Fira Code",monospace;font-size:13px}
+.emptybox.show{display:block}
+.emptybox button{margin-left:10px}
+.rail{background:#050D16;border-right:1px solid #16233A;padding:22px 18px;gap:4px}
+.railbrand{display:flex;align-items:center;gap:13px;margin-bottom:26px}
+.railbrand .logomark{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#14E0C8,#0EA5A4);display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 0 22px rgba(20,224,200,.28)}
+.railbrand .bt{font-weight:800;font-size:16px;letter-spacing:.04em;color:#fff;line-height:1.2}
+.railbrand .bs{font-family:"Fira Code",monospace;font-size:10.5px;letter-spacing:.08em;color:#5F7A8D;margin-top:3px}
+#railClose{display:none;margin-left:auto;width:40px;height:40px;border-radius:10px;background:#0D1526;border:1px solid #24344D;color:#CBD5E1;font-size:15px;cursor:pointer;flex:none}
+.rail .railh{font-family:"Fira Code",monospace;font-size:10.5px;letter-spacing:.22em;color:#5F7A8D;padding:16px 8px 8px}
+.rail a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;font-size:14px;color:#CBD5E1;border-left:none}
+.rail a svg{flex:none;color:#7C93A8}
+.rail a:hover{background:#0D1B2E;color:#fff}
+.rail a.active{background:rgba(20,224,200,.1);color:#2DD4BF;box-shadow:inset 0 0 0 1px rgba(20,224,200,.35)}
+.rail a.active svg{color:#2DD4BF}
+.rail a .navlabel{flex:1}
+.navcount{font-family:"Fira Code",monospace;font-size:11.5px;background:#0D1B2E;border:1px solid #1E3A4C;border-radius:99px;padding:2px 9px;color:#8FA6B8}
+.navcount.live{color:#2DD4BF;border-color:rgba(45,212,191,.45)}
+.navcount.alert{color:#F59E0B;border-color:rgba(245,158,11,.5);background:rgba(245,158,11,.1)}
+.navcount.ok{color:#34D399;border-color:rgba(52,211,153,.45)}
+.orch{margin-top:auto;border:1px solid #1E293B;border-radius:14px;padding:16px;background:#081120}
+.orch h4{font-family:"Fira Code",monospace;font-size:11px;letter-spacing:.06em;text-transform:none;color:#E6F1F8;margin-bottom:4px;display:flex;justify-content:space-between;gap:8px}
+.orch h4 span{color:#2DD4BF}
+.orch .obar{height:5px;border-radius:99px;background:#16233A;margin:14px 0 10px;overflow:hidden}
+.orch .obar i{display:block;height:100%;background:linear-gradient(90deg,#22D3EE,#34D399);border-radius:99px}
+.orch .orow{display:flex;justify-content:space-between;font-family:"Fira Code",monospace;font-size:11.5px;color:#8FA6B8}
+.orch .row{font-size:12px}
+#railScrim{position:fixed;inset:0;background:rgba(2,6,23,.6);backdrop-filter:blur(2px);display:none;z-index:44}
+#railScrim.open{display:block}
+@media(max-width:980px){
+  .rail{top:0;bottom:0;width:min(324px,88vw);z-index:46;padding:24px 20px;min-height:100dvh}
+  #railClose{display:inline-flex;align-items:center;justify-content:center}
+}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -485,14 +528,14 @@ function hubSvg(depts) {
       const nx = cx + (x - cx) * t + Math.sin(j * 2.4 + i) * 14;
       const ny = cy + (y - cy) * t + Math.cos(j * 2.1 + i) * 12;
       const dx = (cos * 6).toFixed(1), dy = (sin * 6).toFixed(1);
-      s += `<circle class="node" aria-hidden="true" style="--dx:${dx}px;--dy:${dy}px;animation-delay:${(j * 0.45 + i * 0.8).toFixed(2)}s" cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="${r.status === 'live' ? 8 : 6}" fill="${r.status === 'live' ? color(d) : 'var(--surface)'}" stroke="${color(d)}" stroke-width="2"></circle>`;
+      s += `<circle class="node" data-job="${esc(r.id)}" aria-hidden="true" style="--dx:${dx}px;--dy:${dy}px;animation-delay:${(j * 0.45 + i * 0.8).toFixed(2)}s" cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="${r.status === 'live' ? 8 : 6}" fill="${r.status === 'live' ? color(d) : 'var(--surface)'}" stroke="${color(d)}" stroke-width="2"></circle>`;
       s += `<circle class="hit" tabindex="0" role="button" aria-label="${esc(r.title)} — ${esc(r.status)}, inspect" data-job="${esc(r.id)}" cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="13"><title>${esc(r.title)} — ${esc(r.status)}${r.lastRun ? ' · last ' + esc(r.lastRun) : ''}</title></circle>`;
     });
     s += `<circle class="dept" tabindex="0" role="button" aria-label="${esc(d)} — filter jobs" data-dept="${esc(d)}" style="animation-delay:${(i * 0.9).toFixed(2)}s" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="11" fill="${color(d)}"><title>${esc(d)} — click to filter</title></circle>`;
     const anchor = cos > 0.35 ? 'start' : cos < -0.35 ? 'end' : 'middle';
     const lx = cx + cos * (R + 30), ly = cy + sin * (R + 34) * 0.78 + (Math.abs(sin) > 0.9 ? (sin > 0 ? 14 : -4) : 0);
-    s += `<text class="deptlabel" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}">${esc(d.toUpperCase())}</text>`;
-    s += `<text class="deptcount" x="${lx.toFixed(1)}" y="${(ly + 16).toFixed(1)}" text-anchor="${anchor}">${liveN}/${jobs.length} live</text>`;
+    s += `<text class="deptlabel" data-deptlabel="${esc(d)}" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}">${esc(d.toUpperCase())}</text>`;
+    s += `<text class="deptcount" data-deptcount="${esc(d)}" x="${lx.toFixed(1)}" y="${(ly + 16).toFixed(1)}" text-anchor="${anchor}">${liveN}/${jobs.length} live</text>`;
   });
   s += `<circle cx="${cx}" cy="${cy}" r="24" fill="#0B1220" stroke="#22C55E" stroke-width="1.5"/><circle class="ring" cx="${cx}" cy="${cy}" r="36" fill="none" stroke="#22C55E" stroke-width="1.2" opacity=".35"/>`;
   s += `<text x="${cx}" y="${cy + 5}" text-anchor="middle" font-size="10" font-weight="700" fill="#4ADE80" font-family="'Fira Code',monospace">CORE</text></svg>`;
@@ -525,7 +568,7 @@ function donut(depts) {
     s += `<circle class="donutseg" tabindex="0" role="button" aria-label="${esc(d)}: ${n} jobs — filter" data-dept="${esc(d)}" cx="100" cy="100" r="${R}" fill="none" stroke="${color(d)}" stroke-width="30" stroke-dasharray="${Math.max(frac * C - 3, 1).toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-acc * C).toFixed(1)}" transform="rotate(-90 100 100)"><title>${esc(d)}: ${n} jobs — click to filter</title></circle>`;
     acc += frac;
   }
-  s += `<text class="donutnum" x="100" y="98" text-anchor="middle">${REG.length}</text><text class="donutlab" x="100" y="118" text-anchor="middle">mapped</text></svg>`;
+  s += `<text class="donutnum" id="donutNum" x="100" y="98" text-anchor="middle">${REG.length}</text><text class="donutlab" x="100" y="118" text-anchor="middle">mapped</text></svg>`;
   return s;
 }
 
@@ -541,32 +584,33 @@ async function renderMap(base) {
   // Queue KPI is NOT a jobs filter: it scrolls to the queue panel. Filtering
   // jobs by 'queue' matched zero rows (the screenshot bug). Default filter is
   // always 'all' on load and is never persisted.
-  const kpi = (f, v, k, s, c, action, pill, metric) => `<button class="panel kpi${f === 'all' ? ' sel' : ''}" data-filter="${f}" aria-pressed="${f === 'all'}" style="--kpi-accent:${c || 'var(--accent)'}"><span class="krow"><span class="k">${k}</span><span class="pill2">${pill || f.toUpperCase()}</span></span><span class="vrow"><span class="v">${v}</span><span class="metric">${metric || ''}</span></span><div class="s">${s}</div></button>`;
+  const kpi = (f, v, k, s, c, action, pill, metric) => `<button class="panel kpi${f === 'all' ? ' sel' : ''}" data-filter="${f}" aria-pressed="${f === 'all'}" style="--kpi-accent:${c || 'var(--accent)'}"><span class="krow"><span class="k">${k}</span><span class="pill2">${pill || f.toUpperCase()}</span></span><span class="vrow"><span class="v" data-kpiv="${f}">${v}</span><span class="metric" data-kpim="${f}">${metric || ''}</span></span><div class="s" data-kpis="${f}">${s}</div></button>`;
   const allOk = healthy === products.filter(r => r.url).length;
   let h = `<div class="top"><button class="btn" id="hamburger" aria-label="Open navigation" aria-expanded="false" onclick="toggleRail()">☰</button><span class="logo hide-m">fx</span><h1 class="hide-m">OPS CONTROL</h1><span class="pill syspill hide-m"><span class="dot ${allOk ? 'ok' : 'bad'}"></span>${allOk ? 'All Systems' : 'Degraded'} · ${healthy}/${products.filter(r => r.url).length} products 200</span>
-  <label class="kql"><span>KQL</span><input id="kql" placeholder="Filter jobs, domains, schedules (e.g. dept:Products or 24/7)..." aria-label="Filter jobs, KQL style"></label>
+  <label class="kql" id="kqlWrap"><span>KQL</span><input id="kql" placeholder="Filter jobs, domains, schedules (e.g. dept:Products or 24/7)..." aria-label="Filter jobs, KQL style" autocomplete="off"><button type="button" class="kqlx" id="kqlClear" aria-label="Clear KQL filter">✕</button></label>
   <span class="sp hide-m"></span><span class="clock hide-m" id="wibClock">--:--:-- WIB</span>
   <span class="pill hide-m"><span class="dot ${SECRET ? 'ok' : 'bad'}"></span>${SECRET ? 'controls armed' : 'controls locked'}</span>
   <button class="btn refreshbtn" onclick="refreshData()" aria-label="Refresh data">↻<span class="hide-m"> Refresh</span></button>
   <button class="btn hide-m" id="layoutBtn" onclick="resetLayout()" aria-label="Reset panel sizes">Reset layout</button><button class="btn hide-m" id="themeBtn" onclick="toggleTheme()" aria-label="Toggle light or dark theme">Light</button></div>`;
-  h += `<div class="shell"><nav class="rail" id="rail" aria-label="Console sections">
-    <div class="brand">FX-STUDIO<br><span>OPS CONTROL</span></div>
-    <span class="railh">Console</span>
-    <a href="#overview">Overview <span class="navcount">${REG.length}</span></a>
-    <a href="#jobsPanel">Jobs <span class="navcount">${REG.length}</span></a>
-    <a href="#topologyPanel">Topology <span class="navcount">${depts.length} dept</span></a>
-    <a href="#autopostPanel">Autopost <span class="navcount">${apStock(ap0(REG))}</span></a>
-    <a href="#productsPanel">Products <span class="navcount">${products.length}</span></a>
-    <a href="#opsPanel">Operations <span class="navcount">${crons.length} crons</span></a>
-    <a href="#queuePanel">Control queue <span class="navcount">${pending}</span></a>
-    <a href="#auditPanel">Audit log <span class="navcount">${audit.length}</span></a>
-    <div class="orch"><h4>Orchestrator</h4>
+  h += `<div id="railScrim" onclick="toggleRail(false)"></div><div class="shell"><nav class="rail" id="rail" aria-label="Console sections">
+    <div class="railbrand"><span class="logomark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#04211C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg></span><span><span class="bt">FX-STUDIO</span><div class="bs">OPS CONTROL // v2.4</div></span><button id="railClose" onclick="toggleRail(false)" aria-label="Close navigation">✕</button></div>
+    <span class="railh">CONSOLE</span>
+    <a href="#overview" class="active"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span class="navlabel">Overview</span><span class="navcount live" data-navcount="all">${REG.length}</span></a>
+    <a href="#topologyPanel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M12 12h.01"/></svg><span class="navlabel">Topology</span><span class="navcount" data-navcount="topology">${REG.length}</span></a>
+    <a href="#jobsPanel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="navlabel">Jobs &amp; Operations</span><span class="navcount live" data-navcount="jobs">${live.length}/${REG.length}</span></a>
+    <a href="#autopostPanel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12a7 7 0 1 0 2-4.9M5 4v5h5"/></svg><span class="navlabel">Autopost</span><span class="navcount alert">${apStock(ap0(REG))}</span></a>
+    <a href="#productsPanel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><span class="navlabel">Products</span><span class="navcount" data-navcount="products">${products.length}</span></a>
+    <span class="railh">GOVERNANCE</span>
+    <a href="#queuePanel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v4H4zM4 15h16v4H4z"/></svg><span class="navlabel">Control Queue</span><span class="navcount" data-navcount="queue">${pending}</span></a>
+    <a href="#auditPanel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2 2 4-4"/></svg><span class="navlabel">Auditing</span><span class="navcount ok">OK</span></a>
+    <div class="orch"><h4>Orchestrator Node <span>ap-southeast</span></h4>
       <div class="row"><span>Poller</span><b>5m</b></div>
       <div class="row"><span>Controls</span><b>${SECRET ? 'armed' : 'locked'}</b></div>
       <div class="row"><span>Pending</span><b>${pending}</b></div>
-      <div class="row"><span>Products 200</span><b>${healthy}/${products.filter(r => r.url).length}</b></div>
       <div class="row"><span>Snapshot</span><b>${esc((DATA.collectedAt || 'unknown').slice(5, 16).replace('T', ' '))}</b></div>
       <div class="row"><span>Data</span><b>${stale() ? 'STALE' : 'fresh'}</b></div>
+      <div class="obar"><i style="width:${products.filter(r => r.url).length ? Math.round(healthy / products.filter(r => r.url).length * 100) : 0}%"></i></div>
+      <div class="orow"><span>Products: ${healthy}/${products.filter(r => r.url).length} HTTP 200</span><span>WIB UTC+7</span></div>
     </div></nav><main class="wrap">`;
   h += `<section id="overview"><div class="kpis">
     ${kpi('all', REG.length, 'Jobs mapped', depts.join(', '), null, null, '▦', '100% indexed')}
@@ -595,14 +639,14 @@ async function renderMap(base) {
   // autopost detail
   const ap = (REG.find(r => r.id === 'ig-reel') || {}).detail || {};
   h += `<section class="panel" id="autopostPanel"><div class="ph"><span>Autopost Pipeline <span class="mut" style="font-weight:400">— next, last, stack, failures</span><span class="sub mono">evidence from post log + state buckets</span></span></div><div class="pb"><div class="pipe">
-    <div class="pipecard next"><h4><span>● Next scheduled post</span><span class="qpill">QUEUED</span></h4>${ap.nextPost ? `<p style="margin-top:8px"><span class="num">${esc(ap.nextPost.date)}</span> · ${esc(ap.nextPost.hook)}</p><p class="mut small mono">${esc(ap.nextPost.file)}</p><p class="mut small">ready asset, publishes real-time (scheduling API 403)</p>` : '<p class="mut" style="margin-top:8px">No ready asset queued.</p>'}
+    <div class="pipecard next" data-pipejob="ig-reel"><h4><span>● Next scheduled post</span><span class="qpill">QUEUED</span></h4>${ap.nextPost ? `<p style="margin-top:8px"><span class="num">${esc(ap.nextPost.date)}</span> · ${esc(ap.nextPost.hook)}</p><p class="mut small mono">${esc(ap.nextPost.file)}</p><p class="mut small">ready asset, publishes real-time (scheduling API 403)</p>` : '<p class="mut" style="margin-top:8px">No ready asset queued.</p>'}
     <div class="inspectrow"><button class="inspectlink" onclick="openJob('ig-reel')">Inspect job →</button></div><p class="small" style="margin-top:8px">Reel next: <span class="num">${esc((REG.find(r => r.id === 'ig-reel') || {}).nextRun || '')}</span> · Tips next: <span class="num">${esc((REG.find(r => r.id === 'ig-tips') || {}).nextRun || '')}</span></p></div>
-    <div class="pipecard last"><h4><span>● Last posted (delivered)</span><span class="mut">${(ap.lastPosted || []).length} recent</span></h4>${(ap.lastPosted || []).map(p => `<div class="postrow"><div class="pr-top"><span class="d">${esc(p.date)}</span><span class="ok">200 OK</span></div><p style="margin-top:6px">${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener" style="color:var(--text)">${esc(p.hook)}</a>` : esc(p.hook)}</p></div>`).join('') || '<p class="mut" style="margin-top:8px">None collected.</p>'}<div class="inspectrow"><button class="inspectlink" onclick="openJob('ig-tips')">Inspect job →</button></div></div>
-    <div class="pipecard fail"><h4><span>● Stack &amp; failures</span><span class="qpill">${(ap.failures || []).length} known</span></h4><p style="margin-top:8px">English reels: <b class="num">${ap.stockEnglish ?? '?'}</b> · B minimal: <b class="num">${ap.stockB ?? '?'}</b> · published total: <b class="num">${ap.publishedTotal ?? '?'}</b></p>
+    <div class="pipecard last" data-pipejob="ig-tips"><h4><span>● Last posted (delivered)</span><span class="mut">${(ap.lastPosted || []).length} recent</span></h4>${(ap.lastPosted || []).map(p => `<div class="postrow"><div class="pr-top"><span class="d">${esc(p.date)}</span><span class="ok">200 OK</span></div><p style="margin-top:6px">${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener" style="color:var(--text)">${esc(p.hook)}</a>` : esc(p.hook)}</p></div>`).join('') || '<p class="mut" style="margin-top:8px">None collected.</p>'}<div class="inspectrow"><button class="inspectlink" onclick="openJob('ig-tips')">Inspect job →</button></div></div>
+    <div class="pipecard fail" data-pipejob="autopost"><h4><span>● Stack &amp; failures</span><span class="qpill">${(ap.failures || []).length} known</span></h4><p style="margin-top:8px">English reels: <b class="num">${ap.stockEnglish ?? '?'}</b> · B minimal: <b class="num">${ap.stockB ?? '?'}</b> · published total: <b class="num">${ap.publishedTotal ?? '?'}</b></p>
     ${(ap.failures || []).map(f => `<p class="small" style="margin-top:6px"><span class="badge b-stale">known</span> ${esc(f)}</p>`).join('')}<div class="inspectrow"><button class="inspectlink" onclick="openJob('autopost')">Inspect job →</button></div></div>
-  </div></div></section>`;
+  </div><div class="emptybox" id="pipeEmpty">Autopost jobs filtered out.<button class="btn" onclick="resetFilters()">Reset filters</button></div></div></section>`;
   // products cards
-  h += `<section class="panel" id="productsPanel"><div class="ph"><span>Products &amp; Live Microservices<span class="sub">Click any service card to inspect health metrics, logs, and controls</span><span class="sub mono" style="color:#22D3EE">${healthy} HTTP Live · ${products.length - healthy} Standby</span></span></div><div class="cards">`;
+  h += `<section class="panel" id="productsPanel"><div class="ph"><span>Products &amp; Live Microservices<span class="sub">Click any service card to inspect health metrics, logs, and controls</span><span class="sub mono" id="productsCount" style="color:#22D3EE">${healthy} HTTP Live · ${products.length - healthy} Standby</span></span></div><div class="cards">`;
   for (const r of products) {
     const hh = health[r.id];
     const htxt = r.url ? (hh ? `<span class="chip">HTTP ${hh.code || 'unreachable'}</span><span class="chip">${hh.ms}ms</span>` : '<span class="chip">health unknown</span>') : '<span class="chip">standby</span>';
@@ -613,22 +657,7 @@ async function renderMap(base) {
     <div class="divider"></div>
     <div class="inspectrow"><span>${htxt}<span class="chip">${esc(r.cadence || '')}</span><span class="chip">${esc(r.kind || '')}</span></span><button class="inspectlink" aria-label="Inspect ${esc(r.title)}" onclick="event.stopPropagation();openJob('${esc(r.id)}')">Inspect →</button></div></div>`;
   }
-  h += `</div></section>`;
-  // operations controls — rows always render from registry cronIds
-  h += `<section class="panel" id="opsPanel"><div class="ph">Operations — cron controls (${crons.length} jobs)<span class="n">signed queue → Muse poller (5m) executes → WhatsApp report</span></div>
-  <div class="tblwrap"><table><thead><tr><th>Job</th><th>Schedule</th><th>Last → next</th><th>Controls</th><th>Reschedule (daily)</th></tr></thead><tbody>`;
-  for (const r of crons) {
-    const dis = SECRET ? '' : ' disabled';
-    h += `<tr><td><b>${esc(r.title)}</b><div><span class="cronid">${esc(r.cronId)}</span> <span class="mut small">· ${esc(r.dept)}</span></div><div class="mut small">${esc(r.desc || '')}</div></td>
-    <td>${esc(r.schedule || r.cadence || '')}</td>
-    <td class="small"><span class="num">${esc(r.lastRun || 'no evidence')}</span><div class="mut">→ <span class="num">${esc(r.nextRun || '')}</span></div></td>
-    <td><div class="ctlrow"><button class="btn primary" ${dis} onclick="ctl('enable','${esc(r.cronId)}')">Start</button>
-    <button class="btn danger" ${dis} onclick="ctl('disable','${esc(r.cronId)}')">Stop</button>
-    <button class="btn" ${dis} onclick="ctl('run','${esc(r.cronId)}')">Run now</button><button class="btn" onclick="openJob('${esc(r.id)}')">Inspect</button></div></td>
-    <td style="white-space:nowrap"><input type="time" id="t-${esc(r.cronId)}" aria-label="New daily time for ${esc(r.title)}"> <button class="btn" ${dis} onclick="resched('${esc(r.cronId)}')">Apply</button></td></tr>`;
-  }
-  if (!crons.length) h += `<tr><td colspan="5" class="mut">No cron jobs in registry — registry env is stale; rerun collect.py and push MAP_REGISTRY_JSON.</td></tr>`;
-  h += `</tbody></table></div>${SECRET ? '' : '<div class="pb mut">Controls locked: MAP_CONTROL_SECRET unset — fail-closed.</div>'}</section>`;
+  h += `</div><div class="emptybox" id="productsEmpty">No products match this filter.<button class="btn" onclick="resetFilters()">Reset filters</button></div></section>`;
   // queue + audit
   h += `<div class="grid queue-grid"><section class="panel" id="queuePanel"><div class="ph">Control queue<span class="n num">${queue.length} requests · ${pending} pending</span></div><div class="tblwrap"><table><thead><tr><th>Time</th><th>Action</th><th>Cron</th><th>Status</th><th>Result</th></tr></thead><tbody>`;
   for (const q of queue.slice(0, 12)) h += `<tr><td class="mut num">${esc(q.ts.slice(5, 16).replace('T', ' '))}</td><td>${esc(q.action)}${q.params && q.params.time ? ' <span class="num">' + esc(q.params.time) + '</span>' : ''}</td><td><span class="cronid">${esc(q.cronId)}</span></td><td><span class="badge b-${esc(q.status)}">${esc(q.status)}</span></td><td class="mut">${esc(q.result || '')}</td></tr>`;
@@ -656,7 +685,7 @@ async function renderMap(base) {
   try{applyTheme(localStorage.getItem('map-theme')||'dark')}catch(e){applyTheme('dark')}
   // Drag-resize main panels; sizes persist in localStorage, Reset layout clears.
   const LAYOUT_KEY='map-layout-v1';
-  const RESIZABLE=['jobsPanel','topologyPanel','chartsPanel','deptPanel','autopostPanel','productsPanel','opsPanel','queuePanel','auditPanel'];
+  const RESIZABLE=['jobsPanel','topologyPanel','chartsPanel','deptPanel','autopostPanel','productsPanel','queuePanel','auditPanel'];
   function loadLayout(){try{return JSON.parse(localStorage.getItem(LAYOUT_KEY)||'{}')}catch(e){return{}}}
   function saveLayout(l){try{localStorage.setItem(LAYOUT_KEY,JSON.stringify(l))}catch(e){}}
   function resetLayout(){try{localStorage.removeItem(LAYOUT_KEY)}catch(e){}
@@ -701,32 +730,72 @@ async function renderMap(base) {
   })();
   function toast(m,kind){const box=document.getElementById('toasts');const t=document.createElement('div');t.className='toast'+(kind?' '+kind:'');t.textContent=m;box.appendChild(t);setTimeout(()=>t.remove(),6500)}
   function refreshData(){toast('Refreshing live health + queue…','info');setTimeout(()=>location.reload(),650)}
-  function toggleRail(){const r=document.getElementById('rail');const open=r.classList.toggle('open');document.getElementById('hamburger').setAttribute('aria-expanded',open)}
-  document.querySelectorAll('.rail a').forEach(a=>a.addEventListener('click',()=>{document.getElementById('rail').classList.remove('open')}));
+  function toggleRail(force){const r=document.getElementById('rail');const open=typeof force==='boolean'?force:!r.classList.contains('open');r.classList.toggle('open',open);const sc=document.getElementById('railScrim');if(sc)sc.classList.toggle('open',open);document.getElementById('hamburger').setAttribute('aria-expanded',open)}
+  document.querySelectorAll('.rail a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('.rail a').forEach(x=>x.classList.toggle('active',x===a));toggleRail(false)}));
   const escS=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   // Filter state: dept AND status AND KQL, in-memory, defaults all.
   const F={dept:'all',status:'all',kql:''};
   function kqlMatch(r,q){
     if(!q)return true;
-    return q.split(/\s+/).filter(Boolean).every(tok=>{
+    return q.split(/\\s+/).filter(Boolean).every(tok=>{
       const m=tok.match(/^(dept|status|schedule|kind):(.+)$/);
-      if(m){const v=m[2];const field=m[1]==='schedule'?((r.schedule||'')+' '+(r.cadence||'')):r[m[1]]||'';
+      if(m){let v=m[2];if(m[1]==='status'&&v==='paused')v='planned';
+        const field=m[1]==='schedule'?((r.schedule||'')+' '+(r.cadence||'')):r[m[1]]||'';
         return field.toLowerCase().includes(v)}
-      return ((r.title||'')+' '+(r.desc||'')+' '+(r.dept||'')+' '+(r.cronId||'')+' '+(r.url||'')).toLowerCase().includes(tok);
+      return ((r.title||'')+' '+(r.desc||'')+' '+(r.dept||'')+' '+(r.status==='planned'?'paused':r.status||'')+' '+(r.cronId||'')+' '+(r.url||'')+' '+(r.schedule||'')+' '+(r.cadence||'')+' '+(r.kind||'')).toLowerCase().includes(tok);
     });
   }
   function applyFilters(opts){
-    opts=opts||{};let n=0;
-    document.querySelectorAll('#jobsPanel tr.job').forEach(tr=>{
-      const r=byId[tr.dataset.job]||{};
-      const show=(F.dept==='all'||tr.dataset.dept===F.dept)
-        &&(F.status==='all'||tr.dataset.status===F.status)
-        &&kqlMatch(r,F.kql);
-      tr.style.display=show?'':'none';if(show)n++;
-    });
+    opts=opts||{};
+    const matched=REG.filter(r=>(F.dept==='all'||r.dept===F.dept)&&(F.status==='all'||r.status===F.status)&&kqlMatch(r,F.kql));
+    const ids=new Set(matched.map(r=>r.id));const n=matched.length;
+    const active=F.dept!=='all'||F.status!=='all'||!!F.kql;
+    document.querySelectorAll('#jobsPanel tr.job').forEach(tr=>{tr.style.display=ids.has(tr.dataset.job)?'':'none'});
+    // products
+    let pn=0;document.querySelectorAll('#productsPanel .card').forEach(c=>{const show=ids.has(c.dataset.job);c.style.display=show?'':'none';if(show)pn++});
+    const pe=document.getElementById('productsEmpty');if(pe)pe.classList.toggle('show',pn===0);
+    const pc=document.getElementById('productsCount');
+    if(pc){const prods=matched.filter(r=>r.dept==='Products');const ok=prods.filter(r=>r.health&&r.health.code===200).length;
+      pc.textContent=active?(pn+' shown · '+ok+' HTTP Live'):(ok+' HTTP Live · '+(prods.length-ok)+' Standby')}
+    // topology: dim unmatched dots/labels
+    document.querySelectorAll('.hub .node,.hub .hit').forEach(el=>el.classList.toggle('dim',!ids.has(el.dataset.job)));
+    const deptN={};matched.forEach(r=>deptN[r.dept]=(deptN[r.dept]||0)+1);
+    document.querySelectorAll('.hub .dept').forEach(el=>el.classList.toggle('dim',!deptN[el.dataset.dept]));
+    document.querySelectorAll('[data-deptlabel]').forEach(el=>el.classList.toggle('dim',!deptN[el.dataset.deptlabel]));
+    document.querySelectorAll('[data-deptcount]').forEach(el=>{const d=el.dataset.deptcount;el.classList.toggle('dim',!deptN[d]);
+      const liveN=matched.filter(r=>r.dept===d&&r.status==='live').length;
+      el.textContent=active?(liveN+'/'+(deptN[d]||0)+' shown'):(REG.filter(r=>r.dept===d&&r.status==='live').length+'/'+REG.filter(r=>r.dept===d).length+' live')});
+    // donut + legend
+    const dn=document.getElementById('donutNum');if(dn)dn.textContent=n;
+    document.querySelectorAll('.donutseg').forEach(el=>el.classList.toggle('dim',!deptN[el.dataset.dept]));
+    document.querySelectorAll('[data-deptrow]').forEach(el=>{const d=el.dataset.deptrow;const c=deptN[d]||0;
+      el.classList.toggle('dim',c===0);
+      const num=el.querySelector('.dtop .num');const pct=n?(c/n*100).toFixed(1):'0.0';
+      if(num)num.textContent=c+' job'+(c===1?'':'s')+' · '+pct+'%';
+      const bar=el.querySelector('.bar i');if(bar)bar.style.width=pct+'%'});
+    // KPI counts reflect matched set
+    const liveN=matched.filter(r=>r.status==='live').length,pausedN=matched.filter(r=>r.status==='planned').length;
+    const deptSet=[...new Set(matched.map(r=>r.dept))];
+    const setK=(f,v,m,sub)=>{const ve=document.querySelector('[data-kpiv="'+f+'"]');if(ve)ve.textContent=v;
+      const me=document.querySelector('[data-kpim="'+f+'"]');if(me&&m!=null)me.textContent=m;
+      const se=document.querySelector('[data-kpis="'+f+'"]');if(se&&sub!=null)se.textContent=sub};
+    setK('all',n,active?('of '+REG.length+' total'):'100% indexed',deptSet.join(', ')||'no departments match');
+    setK('live',liveN,(n?(liveN/n*100).toFixed(1):'0.0')+'% healthy',matched.filter(r=>r.cronId).length+' crons · '+matched.filter(r=>r.dept==='Products'&&r.url).length+' products 24/7');
+    setK('planned',pausedN,'on-demand',matched.filter(r=>r.status==='planned').map(r=>r.title).join(', ')||'none');
+    setK('dept',deptSet.length,deptSet.length+' axes mapped',deptSet.join(' · ')||'none');
+    // operations rows
+    let on=0;document.querySelectorAll('[data-opsjob]').forEach(tr=>{const show=ids.has(tr.dataset.opsjob);tr.style.display=show?'':'none';if(show)on++});
+    const oe=document.getElementById('opsEmpty');if(oe)oe.style.display=on?'none':'';
+    // autopost pipeline cards
+    let pipeN=0;document.querySelectorAll('[data-pipejob]').forEach(c=>{const show=ids.has(c.dataset.pipejob);c.style.display=show?'':'none';if(show)pipeN++});
+    const pie=document.getElementById('pipeEmpty');if(pie)pie.classList.toggle('show',pipeN===0);
+    // rail counts
+    const setNav=(k,v)=>{const e=document.querySelector('[data-navcount="'+k+'"]');if(e)e.textContent=v};
+    setNav('all',n);setNav('topology',n);setNav('jobs',liveN+'/'+n);
+    setNav('products',pn);setNav('ops',on);
     const parts=[];
     if(F.dept!=='all')parts.push(F.dept);
-    if(F.status!=='all')parts.push(F.status);
+    if(F.status!=='all')parts.push(F.status==='planned'?'PAUSED':F.status);
     if(F.kql)parts.push('KQL: '+F.kql);
     document.getElementById('jobsTitle').textContent=parts.length?parts.join(' + ')+' jobs':'All jobs';
     document.getElementById('jobsCount').textContent=n+' of '+REG.length+' shown';
@@ -735,14 +804,15 @@ async function renderMap(base) {
     document.querySelectorAll('[data-statusseg]').forEach(b=>b.classList.toggle('on',b.dataset.statusseg===F.status));
     document.querySelectorAll('.kpi').forEach(k=>{
       const f=k.dataset.filter;
-      const on=(f==='all'&&F.dept==='all'&&F.status==='all'&&!F.kql)
+      const on=(f==='all'&&!active)
         ||(f==='live'&&F.status==='live'&&F.dept==='all')
         ||(f==='planned'&&F.status==='planned'&&F.dept==='all')
         ||(f==='dept'&&F.dept!=='all');
       k.classList.toggle('sel',on);k.setAttribute('aria-pressed',on);
     });
     const dr=document.getElementById('donutReset');
-    if(dr)dr.classList.toggle('show',F.dept!=='all'||F.status!=='all'||!!F.kql);
+    if(dr)dr.classList.toggle('show',active);
+    const kw=document.getElementById('kqlWrap');if(kw)kw.classList.toggle('hasq',!!F.kql);
     if(opts.scroll)scrollToEl(document.getElementById('jobsPanel'));
     return n;
   }
@@ -834,7 +904,7 @@ async function renderMap(base) {
   }
   function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('scrim').classList.remove('open');if(lastFocus&&lastFocus.focus)lastFocus.focus()}
   document.addEventListener('keydown',e=>{
-    if(e.key==='Escape'){closeDrawer();document.getElementById('rail').classList.remove('open')}
+    if(e.key==='Escape'){closeDrawer();toggleRail(false)}
     if(e.key==='Tab'){
       const dr=document.getElementById('drawer');
       if(!dr.classList.contains('open'))return;
@@ -876,7 +946,11 @@ async function renderMap(base) {
   function resched(cronId){const v=document.getElementById('t-'+cronId).value;if(!v){toast('Pick a time first','err');return}ctl('reschedule',cronId,{time:v})}
   function reschedD(cronId){const v=document.getElementById('dt-'+cronId).value;if(!v){toast('Pick a time first','err');return}ctl('reschedule',cronId,{time:v})}
   const kql=document.getElementById('kql');
-  if(kql)kql.addEventListener('input',()=>{F.kql=kql.value.trim().toLowerCase();applyFilters()});
+  if(kql){kql.addEventListener('input',()=>{F.kql=kql.value.trim().toLowerCase();applyFilters()});
+  kql.addEventListener('keydown',e=>{if(e.key==='Escape'&&kql.value){e.stopPropagation();kql.value='';F.kql='';applyFilters()}
+    if(e.key==='Enter'){e.preventDefault();scrollToEl(document.getElementById('jobsPanel'))}})}
+  const kqlClear=document.getElementById('kqlClear');
+  if(kqlClear)kqlClear.addEventListener('click',e=>{e.preventDefault();if(kql){kql.value='';kql.focus()}F.kql='';applyFilters()});
   function tickClock(){const el=document.getElementById('wibClock');if(el)el.textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Jakarta',hour12:false})+' WIB'}
   tickClock();setInterval(tickClock,1000);
   </script>`;
